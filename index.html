@@ -739,13 +739,13 @@
                             <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
                             <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">นางสาวอรกัญญา ชัยศาสตร์ศิลป์</h4>
                             <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า</p>
-                            <p class="text-xs text-darkBrown mt-3 pt-3 border-t border-antiqueGold/20">๒๔</p>
+                            <p class="text-xs text-darkBrown mt-3 pt-3 border-t border-antiqueGold/20">รุ่นที่ ๒๔</p>
                         </div>
                     </div>
 
                     <div class="mt-12 pt-6 border-t border-antiqueGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <button type="button" onclick="navigateTo('repertoire')" class="px-5 py-2.5 rounded-xl border border-antiqueGold/50 text-darkBrown hover:bg-ivory-dark text-sm font-medium cursor-pointer">
-                            ← ย้อนกลับ: คลังชุดการแสดง
+                            ← ย้อนกลับ: ชุดการแสดง
                         </button>
                         <button type="button" onclick="navigateTo('schedule')" class="px-6 py-3 rounded-xl bg-crimson text-ivory hover:bg-crimson-dark text-sm font-semibold border border-antiqueGold cursor-pointer">
                             หน้าถัดไป: ตารางซ้อมและปฏิทินกิจกรรม →
@@ -849,10 +849,10 @@
 
                     <div class="pt-6 border-t border-antiqueGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <button type="button" onclick="navigateTo('committee')" class="px-5 py-2.5 rounded-xl border border-antiqueGold/50 text-darkBrown hover:bg-ivory-dark text-sm font-medium cursor-pointer">
-                            ← ย้อนกลับ: ทำเนียบอาจารย์และกรรมการ
+                            ← ย้อนกลับ: ทำเนียบชมรม
                         </button>
-                        <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl bg-crimson text-ivory hover:bg-crimson-dark text-sm font-semibold border border-antiqueGold cursor-pointer">
-                            หน้าถัดไป: สมัครสมาชิกและติดต่องานแสดง →
+                        <button type="button" onclick="navigateTo('activity')" class="px-6 py-3 rounded-xl bg-crimson text-ivory hover:bg-crimson-dark text-sm font-semibold border border-antiqueGold cursor-pointer">
+                            หน้าถัดไป: ผลงานและกิจกรรม →
                         </button>
                     </div>
                 </div>
@@ -1000,25 +1000,26 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                         <div>
                                             <label class="block text-sm font-semibold text-darkBrown mb-1.5">คำนำหน้า – ชื่อ – นามสกุล <span class="text-crimson">*</span></label>
-                                            <input type="text" id="reg-fullname" required placeholder="เช่น นางสาวกัญญาวีร์ สุวรรณโชติ" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
+                                            <input type="text" id="reg-fullname" required placeholder="เช่น นายพญา สัตบรรณ" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
                                         </div>
                                         <div>
-                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">เลขประจำตัวนักเรียน ท.๖ <span class="text-crimson">*</span></label>
-                                            <input type="text" id="reg-id" required placeholder="เช่น 16452" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
+                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">เลขประจำตัวนักเรียนโรงเรียนเทศบาล ๖ นครเชียงราย<span class="text-crimson">*</span></label>
+                                            <input type="text" id="reg-id" required placeholder="เช่น 00000" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
                                         </div>
                                     </div>
 
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                         <div>
-                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">ระดับชั้น / ห้องเรียน <span class="text-crimson">*</span></label>
+                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">ระดับชั้น<span class="text-crimson">*</span></label>
                                             <select id="reg-year" required class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
                                                 <option value="">-- กรุณาเลือกระดับชั้น --</option>
-                                                <option value="มัธยมศึกษาปีที่ 1">มัธยมศึกษาปีที่ 1</option>
-                                                <option value="มัธยมศึกษาปีที่ 2">มัธยมศึกษาปีที่ 2</option>
-                                                <option value="มัธยมศึกษาปีที่ 3">มัธยมศึกษาปีที่ 3</option>
-                                                <option value="มัธยมศึกษาปีที่ 4">มัธยมศึกษาปีที่ 4</option>
-                                                <option value="มัธยมศึกษาปีที่ 5">มัธยมศึกษาปีที่ 5</option>
-                                                <option value="มัธยมศึกษาปีที่ 6">มัธยมศึกษาปีที่ 6</option>
+                                                <option value="มัธยมศึกษาปีที่ 1">มัธยมศึกษาปีที่ ๑</option>
+                                                <option value="มัธยมศึกษาปีที่ 2">มัธยมศึกษาปีที่ ๒</option>
+                                                <option value="มัธยมศึกษาปีที่ 3">มัธยมศึกษาปีที่ ๓</option>
+                                                <option value="มัธยมศึกษาปีที่ 4">มัธยมศึกษาปีที่ ๔</option>
+                                                <option value="มัธยมศึกษาปีที่ 5">มัธยมศึกษาปีที่ ๕</option>
+                                                <option value="มัธยมศึกษาปีที่ 6">มัธยมศึกษาปีที่ ๖</option>
+                                                <option value="ศิษย์เก่า">ศิษย์เก่า</option>
                                             </select>
                                         </div>
                                         <div>
@@ -1037,11 +1038,11 @@
                                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                                         <div>
                                             <label class="block text-sm font-semibold text-darkBrown mb-1.5">เบอร์โทรศัพท์ติดต่อ <span class="text-crimson">*</span></label>
-                                            <input type="tel" id="reg-phone" required placeholder="เช่น 089-123-4567" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
+                                            <input type="tel" id="reg-phone" required placeholder="เช่น 00-0000-000" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
                                         </div>
                                         <div>
-                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">อีเมลโรงเรียน (@t6.ac.th) หรืออีเมลส่วนตัว <span class="text-crimson">*</span></label>
-                                            <input type="email" id="reg-email" required placeholder="เช่น student@t6.ac.th" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
+                                            <label class="block text-sm font-semibold text-darkBrown mb-1.5">อีเมลโรงเรียน (@tesaban6.ac.th) หรืออีเมลส่วนตัว <span class="text-crimson">*</span></label>
+                                            <input type="email" id="reg-email" required placeholder="เช่น std00000@tesaban6.ac.th" class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
                                         </div>
                                     </div>
 
@@ -1084,7 +1085,7 @@
                                         <div>
                                             <label class="block text-sm font-semibold text-darkBrown mb-1.5">ชุดการแสดงที่ประสงค์ขอรับบริการ <span class="text-crimson">*</span></label>
                                             <select id="book-show" required class="w-full px-4 py-2.5 rounded-xl bg-ivory border border-antiqueGold/40 focus:outline-none focus:border-crimson text-sm">
-                                                <option value="">-- เลือกชุดการแสดงจากคลังชมรม --</option>
+                                                <option value="">-- เลือกชุดการแสดงจากชมรม --</option>
                                                 <option value="ฟ้อนเล็บ (ศิลปะล้านนา)">ฟ้อนเล็บ (ศิลปะล้านนา)</option>
                                                 <option value="โขนชุดหนุมานจับนางสุพรรณมัจฉา">โขนชุดหนุมานจับนางสุพรรณมัจฉา</option>
                                                 <option value="ละครในเรื่องอิเหนา ตอนบุษบาชมศาล">ละครในเรื่องอิเหนา ตอนบุษบาชมศาล</option>
@@ -1118,23 +1119,23 @@
                         <div class="lg:col-span-4 space-y-6">
                             <div class="bg-crimson text-ivory rounded-2xl p-7 border border-antiqueGold shadow-md relative overflow-hidden">
                                 <div class="absolute inset-0 bg-thai-pattern-dark pointer-events-none"></div>
-                                <h3 class="font-thai-serif text-xl font-bold text-antiqueGold-light mb-4 relative">ข้อมูลติดต่อชมรม ท.๖</h3>
+                                <h3 class="font-thai-serif text-xl font-bold text-antiqueGold-light mb-4 relative">ข้อมูลติดต่อชมรมนาฏศิลป์ โรงเรียนเทศบาล ๖ นครเชียงราย</h3>
                                 <ul class="space-y-4 text-sm text-ivory/90 relative">
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">สถานที่ตั้ง</span>
-                                        ห้องปฏิบัติการนาฏศิลป์ กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนเทศบาล ๖ นครเชียงราย ถนนศูนย์ราชการ ตำบลริมกก อำเภอเมืองเชียงราย จังหวัดเชียงราย 57100
+                                        ห้องนาฏศิลป์ แผนกม.ต้น ห้อง ๔๑x<br>
+                                        ห้องนาฏศิลป์ แผนกม.ปลาย ห้อง ๕๒๔<br>
+                                        โรงเรียนเทศบาล ๖ นครเชียงราย<br> 
+                                        ๔๒๑ หมู่ ๖ ตำบลริมกก อำเภอเมืองเชียงราย<br> 
+                                        จังหวัดเชียงราย ๕๗๑๐๐<br>
                                     </li>
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">เวลาทำการฝึกซ้อม</span>
-                                        วันอังคาร – วันศุกร์ เวลา 15.00 – 18.00 น.
-                                    </li>
-                                    <li>
-                                        <span class="block text-xs text-antiqueGold-light font-semibold">โทรศัพท์โรงเรียน</span>
-                                        053-152-153 (กลุ่มสาระการเรียนรู้ศิลปะ)
+                                        วันจันทร์ – วันศุกร์ เวลา ๐๘.๐๐ – ๑๖.๐๐ น.
                                     </li>
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">ไปรษณีย์อิเล็กทรอนิกส์</span>
-                                        thaidance@t6.ac.th
+                                        dramatic.art.club@gmail.com
                                     </li>
                                 </ul>
                             </div>
@@ -1142,7 +1143,7 @@
                             <div class="bg-ivory-card rounded-2xl p-6 border border-antiqueGold/40 text-sm">
                                 <h4 class="font-thai-serif font-bold text-crimson mb-2">ข้อแนะนำการประสานงานการแสดง</h4>
                                 <p class="text-darkBrown-muted text-xs leading-relaxed">
-                                    กรุณายื่นคำขอความอนุเคราะห์ล่วงหน้าอย่างน้อย 7–14 วันทำการ เพื่อให้คุณครูที่ปรึกษาและฝ่ายพัสตราภรณ์จัดเตรียมนักเรียนผู้แสดงและเครื่องแต่งกายได้อย่างสมบูรณ์
+                                    กรุณายื่นคำขอความอนุเคราะห์ล่วงหน้าอย่างน้อย ๗ – ๑๔ วันทำการ เพื่อให้คุณครูที่ปรึกษาจัดเตรียมนักเรียนผู้แสดงและเครื่องแต่งกายได้อย่างสมบูรณ์
                                 </p>
                             </div>
                         </div>
@@ -1180,7 +1181,7 @@
                 </div>
 
                 <div>
-                    <h4 class="font-thai-serif text-base font-bold text-antiqueGold-light mb-3">แผนผังเว็บไซต์ (๖ หน้าหลัก)</h4>
+                    <h4 class="font-thai-serif text-base font-bold text-antiqueGold-light mb-3">แผนผังเว็บไซต์</h4>
                     <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-ivory/80">
                         <button type="button" onclick="navigateTo('home')" class="text-left hover:text-antiqueGold-light cursor-pointer">• ๑. หน้าหลัก</button>
                         <button type="button" onclick="navigateTo('schedule')" class="text-left hover:text-antiqueGold-light cursor-pointer">• ๕. ตารางซ้อมและปฏิทิน</button>
@@ -1189,15 +1190,16 @@
                         <button type="button" onclick="navigateTo('repertoire')" class="text-left hover:text-antiqueGold-light cursor-pointer">• ๓. คลังชุดการแสดง</button>
                         <button type="button" onclick="navigateTo('contact')" class="text-left hover:text-antiqueGold-light cursor-pointer">• ๗. สมัคร / ติดต่องาน</button>
                         <button type="button" onclick="navigateTo('committee')" class="text-left hover:text-antiqueGold-light cursor-pointer">• ๔. ทำเนียบกรรมการ</button>
+                        <a href="https://sites.google.com/tesaban6.ac.th/dramatic-art-club" target="_blank" rel="noopener noreferrer">• ๘. เว็บไซต์สำรอง</a>
                     </div>
                 </div>
 
                 <div>
                     <h4 class="font-thai-serif text-base font-bold text-antiqueGold-light mb-3">ติดต่อประสานงาน</h4>
                     <p class="text-xs sm:text-sm text-ivory/80 leading-relaxed">
-                        ชมรมนาฏศิลป์<br>
-                        กลุ่มสาระการเรียนรู้ศิลปะ โรงเรียนเทศบาล ๖ นครเชียงราย<br>
-                        421 หมู่ 6 ตำบลริมกก อำเภอเมืองเชียงราย จังหวัดเชียงราย 57100<br>
+                        ชมรมนาฏศิลป์ กลุ่มสาระการเรียนรู้ศิลปะ<br>
+                        โรงเรียนเทศบาล ๖ นครเชียงราย ๔๒๑ หมู่ ๖ <br>
+                        ตำบลริมกก อำเภอเมืองเชียงราย จังหวัดเชียงราย ๕๗๑๐๐<br>
                         อีเมล: dramatic.art.club@gmail.com
                     </p>
                 </div>
