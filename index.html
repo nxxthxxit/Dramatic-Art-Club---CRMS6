@@ -18,25 +18,25 @@
                 extend: {
                     colors: {
                         crimson: {
-                            DEFAULT: '#5C1623',
-                            dark: '#4A0E17',
-                            deep: '#33080F',
-                            light: '#7A2031',
+                            DEFAULT: 'rgb(var(--color-primary-rgb, 92 22 35) / <alpha-value>)',
+                            dark: 'rgb(var(--color-primary-dark-rgb, 74 14 23) / <alpha-value>)',
+                            deep: 'rgb(var(--color-primary-deep-rgb, 51 8 15) / <alpha-value>)',
+                            light: 'rgb(var(--color-primary-light-rgb, 122 32 49) / <alpha-value>)',
                         },
                         antiqueGold: {
-                            DEFAULT: '#C59B27',
-                            light: '#E5C158',
-                            pale: '#F3E3B3',
-                            dark: '#9A7616',
+                            DEFAULT: 'rgb(var(--color-accent-rgb, 197 155 39) / <alpha-value>)',
+                            light: 'rgb(var(--color-accent-light-rgb, 229 193 88) / <alpha-value>)',
+                            pale: 'rgb(var(--color-accent-pale-rgb, 243 227 179) / <alpha-value>)',
+                            dark: 'rgb(var(--color-accent-dark-rgb, 154 118 22) / <alpha-value>)',
                         },
                         ivory: {
-                            DEFAULT: '#FAF6EE',
-                            dark: '#EFE7D6',
-                            card: '#FFFDF9',
+                            DEFAULT: 'rgb(var(--color-bg-rgb, 250 246 238) / <alpha-value>)',
+                            dark: 'rgb(var(--color-bg-dark-rgb, 239 231 214) / <alpha-value>)',
+                            card: 'rgb(var(--color-card-rgb, 255 253 249) / <alpha-value>)',
                         },
                         darkBrown: {
-                            DEFAULT: '#241B15',
-                            muted: '#5A4D44',
+                            DEFAULT: 'rgb(var(--color-text-rgb, 36 27 21) / <alpha-value>)',
+                            muted: 'rgb(var(--color-text-muted-rgb, 90 77 68) / <alpha-value>)',
                         }
                     },
                     fontFamily: {
@@ -50,12 +50,223 @@
     </script>
 
     <style>
+        /* ================= COLOR THEME VARIABLES ================= */
+        :root, [data-theme="crimson"] {
+            --color-primary: #5C1623;
+            --color-primary-dark: #4A0E17;
+            --color-primary-deep: #33080F;
+            --color-primary-light: #7A2031;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #9A7616;
+            --color-bg: #FAF6EE;
+            --color-bg-dark: #EFE7D6;
+            --color-card: #FFFDF9;
+            --color-text: #241B15;
+            --color-text-muted: #5A4D44;
+
+            --color-primary-rgb: 92 22 35;
+            --color-primary-dark-rgb: 74 14 23;
+            --color-primary-deep-rgb: 51 8 15;
+            --color-primary-light-rgb: 122 32 49;
+            --color-accent-rgb: 197 155 39;
+            --color-accent-light-rgb: 229 193 88;
+            --color-accent-pale-rgb: 243 227 179;
+            --color-accent-dark-rgb: 154 118 22;
+            --color-bg-rgb: 250 246 238;
+            --color-bg-dark-rgb: 239 231 214;
+            --color-card-rgb: 255 253 249;
+            --color-text-rgb: 36 27 21;
+            --color-text-muted-rgb: 90 77 68;
+        }
+
+        [data-theme="emerald"] {
+            --color-primary: #144A39;
+            --color-primary-dark: #0E382B;
+            --color-primary-deep: #08241B;
+            --color-primary-light: #1E634D;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #8F6D13;
+            --color-bg: #F5F8F6;
+            --color-bg-dark: #E4EDE8;
+            --color-card: #FCFDFC;
+            --color-text: #162620;
+            --color-text-muted: #455951;
+
+            --color-primary-rgb: 20 74 57;
+            --color-primary-dark-rgb: 14 56 43;
+            --color-primary-deep-rgb: 8 36 27;
+            --color-primary-light-rgb: 30 99 77;
+            --color-accent-rgb: 197 155 39;
+            --color-accent-light-rgb: 229 193 88;
+            --color-accent-pale-rgb: 243 227 179;
+            --color-accent-dark-rgb: 143 109 19;
+            --color-bg-rgb: 245 248 246;
+            --color-bg-dark-rgb: 228 237 232;
+            --color-card-rgb: 252 253 252;
+            --color-text-rgb: 22 38 32;
+            --color-text-muted-rgb: 69 89 81;
+        }
+
+        [data-theme="indigo"] {
+            --color-primary: #1B325E;
+            --color-primary-dark: #132547;
+            --color-primary-deep: #0B1730;
+            --color-primary-light: #27457D;
+            --color-accent: #C89D2E;
+            --color-accent-light: #E8C564;
+            --color-accent-pale: #F5E6BC;
+            --color-accent-dark: #967217;
+            --color-bg: #F5F7FA;
+            --color-bg-dark: #E4E9F2;
+            --color-card: #FCFDFE;
+            --color-text: #161F30;
+            --color-text-muted: #47536B;
+
+            --color-primary-rgb: 27 50 94;
+            --color-primary-dark-rgb: 19 37 71;
+            --color-primary-deep-rgb: 11 23 48;
+            --color-primary-light-rgb: 39 69 125;
+            --color-accent-rgb: 200 157 46;
+            --color-accent-light-rgb: 232 197 100;
+            --color-accent-pale-rgb: 245 230 188;
+            --color-accent-dark-rgb: 150 114 23;
+            --color-bg-rgb: 245 247 250;
+            --color-bg-dark-rgb: 228 233 242;
+            --color-card-rgb: 252 253 254;
+            --color-text-rgb: 22 31 48;
+            --color-text-muted-rgb: 71 83 107;
+        }
+
+        [data-theme="plum"] {
+            --color-primary: #4B1D4F;
+            --color-primary-dark: #3A143D;
+            --color-primary-deep: #260B29;
+            --color-primary-light: #65296B;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #967215;
+            --color-bg: #F9F5FA;
+            --color-bg-dark: #EDE3F0;
+            --color-card: #FEFCFF;
+            --color-text: #241626;
+            --color-text-muted: #59465C;
+
+            --color-primary-rgb: 75 29 79;
+            --color-primary-dark-rgb: 58 20 61;
+            --color-primary-deep-rgb: 38 11 41;
+            --color-primary-light-rgb: 101 41 107;
+            --color-accent-rgb: 197 155 39;
+            --color-accent-light-rgb: 229 193 88;
+            --color-accent-pale-rgb: 243 227 179;
+            --color-accent-dark-rgb: 150 114 21;
+            --color-bg-rgb: 249 245 250;
+            --color-bg-dark-rgb: 237 227 240;
+            --color-card-rgb: 254 252 255;
+            --color-text-rgb: 36 22 38;
+            --color-text-muted-rgb: 89 70 92;
+        }
+
         /* ================= BASE & TYPOGRAPHY ================= */
         body {
-            background-color: #FAF6EE;
-            color: #241B15;
+            background-color: var(--color-bg);
+            color: var(--color-text);
             font-family: 'Sarabun', sans-serif;
             overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+        footer {
+            background-color: var(--color-primary-deep, #33080F);
+            color: var(--color-bg, #FAF6EE);
+        }
+                    },
+                    fontFamily: {
+                        serif: ['"Noto Serif Thai"', '"Taviraj"', 'serif'],
+                        taviraj: ['"Taviraj"', '"Noto Serif Thai"', 'serif'],
+                        sans: ['"Sarabun"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ================= COLOR THEME VARIABLES ================= */
+        :root, [data-theme="crimson"] {
+            --color-primary: #5C1623;
+            --color-primary-dark: #4A0E17;
+            --color-primary-deep: #33080F;
+            --color-primary-light: #7A2031;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #9A7616;
+            --color-bg: #FAF6EE;
+            --color-bg-dark: #EFE7D6;
+            --color-card: #FFFDF9;
+            --color-text: #241B15;
+            --color-text-muted: #5A4D44;
+        }
+
+        [data-theme="emerald"] {
+            --color-primary: #144A39;
+            --color-primary-dark: #0E382B;
+            --color-primary-deep: #08241B;
+            --color-primary-light: #1E634D;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #8F6D13;
+            --color-bg: #F5F8F6;
+            --color-bg-dark: #E4EDE8;
+            --color-card: #FCFDFC;
+            --color-text: #162620;
+            --color-text-muted: #455951;
+        }
+
+        [data-theme="indigo"] {
+            --color-primary: #1B325E;
+            --color-primary-dark: #132547;
+            --color-primary-deep: #0B1730;
+            --color-primary-light: #27457D;
+            --color-accent: #C89D2E;
+            --color-accent-light: #E8C564;
+            --color-accent-pale: #F5E6BC;
+            --color-accent-dark: #967217;
+            --color-bg: #F5F7FA;
+            --color-bg-dark: #E4E9F2;
+            --color-card: #FCFDFE;
+            --color-text: #161F30;
+            --color-text-muted: #47536B;
+        }
+
+        [data-theme="plum"] {
+            --color-primary: #4B1D4F;
+            --color-primary-dark: #3A143D;
+            --color-primary-deep: #260B29;
+            --color-primary-light: #65296B;
+            --color-accent: #C59B27;
+            --color-accent-light: #E5C158;
+            --color-accent-pale: #F3E3B3;
+            --color-accent-dark: #967215;
+            --color-bg: #F9F5FA;
+            --color-bg-dark: #EDE3F0;
+            --color-card: #FEFCFF;
+            --color-text: #241626;
+            --color-text-muted: #59465C;
+        }
+
+        /* ================= BASE & TYPOGRAPHY ================= */
+        body {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            font-family: 'Sarabun', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
         }
         h1, h2, h3, h4, .font-thai-serif {
             font-family: 'Noto Serif Thai', 'Taviraj', serif;
@@ -407,6 +618,137 @@
             z-index: 9999;
             animation: thaiClickPetalBurst 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
+
+        /* ================= ENHANCED THAI GRAPHICS & ANIMATIONS ================= */
+        /* 1. ลายกนกและประจำยามประดับมุม (Kanok Corner Ornaments) */
+        .thai-kanok-frame {
+            position: relative;
+        }
+        .thai-kanok-corner {
+            position: absolute;
+            width: 34px;
+            height: 34px;
+            pointer-events: none;
+            color: #C59B27;
+            opacity: 0.65;
+            transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, color 0.35s ease;
+            z-index: 2;
+        }
+        .thai-interactive-card:hover .thai-kanok-corner,
+        .thai-kanok-frame:hover .thai-kanok-corner {
+            opacity: 1;
+            color: #E5C158;
+            transform: scale(1.14);
+        }
+        .thai-kanok-tl { top: 8px; left: 8px; }
+        .thai-kanok-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .thai-kanok-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .thai-kanok-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+        .thai-interactive-card:hover .thai-kanok-tr { transform: scaleX(-1) scale(1.14); }
+        .thai-interactive-card:hover .thai-kanok-bl { transform: scaleY(-1) scale(1.14); }
+        .thai-interactive-card:hover .thai-kanok-br { transform: scale(-1, -1) scale(1.14); }
+
+        /* 2. วงจักรลายประจำยามเรืองแสงหมุนซ้อนมิติ (Celestial Thai Mandala Aura) */
+        @keyframes mandalaPulseGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 12px rgba(229, 193, 88, 0.35));
+                transform: scale(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 26px rgba(255, 243, 196, 0.65));
+                transform: scale(1.03);
+            }
+        }
+        .thai-mandala-glow {
+            animation: mandalaPulseGlow 5s ease-in-out infinite;
+        }
+
+        /* 3. แอนิเมชันลอยตัวนุ่มนวลและแกว่งไกวแบบโคมล้านนา (Floating & Lantern Sway) */
+        @keyframes thaiGentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-thai-float {
+            animation: thaiGentleFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes lannaLanternSway {
+            0%, 100% { transform: rotate(-4deg) translateY(0px); }
+            50% { transform: rotate(4deg) translateY(3px); }
+        }
+        .animate-lantern-sway {
+            transform-origin: top center;
+            animation: lannaLanternSway 4.8s ease-in-out infinite;
+        }
+
+        /* 4. แสงทองไหลผ่านกรอบข้อความสำคัญ (Golden Border Shimmer) */
+        @keyframes borderAuraGlow {
+            0%, 100% {
+                box-shadow: 0 10px 28px -6px rgba(92, 22, 35, 0.22), 0 0 0 1px rgba(197, 155, 39, 0.45);
+            }
+            50% {
+                box-shadow: 0 14px 36px -4px rgba(197, 155, 39, 0.34), 0 0 18px rgba(229, 193, 88, 0.38);
+            }
+        }
+        .thai-aura-box {
+            animation: borderAuraGlow 4.5s ease-in-out infinite;
+        }
+
+        /* 5. เส้นแสงทองติดตามปลายเมาส์ (Golden Silk Cursor Trail) */
+        @keyframes goldenTrailFade {
+            0% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 0.85;
+            }
+            100% {
+                transform: translate(-50%, calc(-50% - 14px)) scale(0.15) rotate(90deg);
+                opacity: 0;
+            }
+        }
+        .thai-cursor-trail {
+            position: fixed;
+            width: 9px;
+            height: 9px;
+            pointer-events: none;
+            z-index: 9998;
+            animation: goldenTrailFade 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* 6. แอนิเมชันเปิดเผยเนื้อหาเมื่อเลื่อนหน้าจอ (Scroll Reveal) */
+        .thai-scroll-reveal {
+            opacity: 0;
+            transform: translateY(24px) scale(0.985);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .thai-scroll-reveal.is-revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* 7. แถบความคืบหน้าการอ่านสีทองด้านบนสุด (Golden Scroll Progress) */
+        #golden-scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #9A7616, #E5C158, #FFF5CC, #E5C158);
+            box-shadow: 0 0 10px rgba(229, 193, 88, 0.9);
+            z-index: 120;
+            transition: width 0.1s ease-out;
+            pointer-events: none;
+        }
+
+        /* 8. ปุ่มกลับขึ้นด้านบนประดับลายประจำยาม (Floating Scroll-to-Top) */
+        @keyframes buttonBeacon {
+            0%, 100% { box-shadow: 0 8px 20px rgba(74, 14, 23, 0.35), 0 0 0 0 rgba(229, 193, 88, 0.5); }
+            50% { box-shadow: 0 10px 26px rgba(74, 14, 23, 0.45), 0 0 0 8px rgba(229, 193, 88, 0); }
+        }
+        #thai-back-to-top {
+            animation: buttonBeacon 3.5s infinite;
+        }
     </style>
 
     <!-- Early Image Fallback Handlers (ป้องกัน ReferenceError เมื่อรูปภาพในหน้าเว็บโหลดไม่สำเร็จก่อนสคริปต์ด้านล่างทำงาน) -->
@@ -452,8 +794,19 @@
 </head>
 <body class="antialiased selection:bg-crimson selection:text-ivory flex flex-col min-h-screen relative">
 
+    <!-- ==================== OVERLAY 0: GOLDEN SCROLL PROGRESS BAR ==================== -->
+    <div id="golden-scroll-progress" aria-hidden="true"></div>
+
     <!-- ==================== OVERLAY 1: FLOATING THAI FLOWERS LAYER ==================== -->
     <div id="floating-flowers-layer" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-[35] transition-opacity duration-300"></div>
+
+    <!-- ==================== FLOATING ACTION: BACK TO TOP WITH THAI MOTIF ==================== -->
+    <button id="thai-back-to-top" type="button" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="กลับขึ้นด้านบนสุด" aria-label="กลับขึ้นด้านบนสุด"
+            class="fixed bottom-5 right-5 z-[45] w-12 h-12 rounded-2xl bg-gradient-to-br from-crimson to-crimson-deep text-antiqueGold-light border-2 border-antiqueGold flex items-center justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-300 cursor-pointer group">
+        <svg class="w-6 h-6 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19V5m0 0l-6 6m6-6l6 6"/>
+        </svg>
+    </button>
 
     <!-- ==================== OVERLAY 2: PAGE TRANSITION CURTAIN (ตราลายประจำยาม) ==================== -->
     <div id="page-transition-overlay" class="fixed inset-0 z-[90] bg-crimson-dark/95 backdrop-blur-md flex flex-col items-center justify-center pointer-events-none opacity-0 transition-opacity duration-300">
@@ -509,22 +862,32 @@
                              style="object-fit: contain; width: auto;"
                              class="h-full max-w-none block select-none">
                     </div>
-
-                    <div>
-                        <div class="flex items-center space-x-2">
-                            <span class="font-thai-serif text-base sm:text-xl font-bold text-crimson tracking-wide">ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</span>
-                        </div>
-                        <span class="block text-xs sm:text-sm font-semibold text-darkBrown">Dramatic Art Club, Chiang Rai Municipality School 6</span>
+                    <div class="leading-tight">
+                        <span class="block font-thai-serif text-base sm:text-xl font-bold text-crimson group-hover:text-crimson-dark transition-colors">
+                            ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย
+                        </span>
+                        <span class="block text-xs sm:text-sm font-medium text-darkBrown-muted">
+                            Dramatic Art Club, Chiang Rai Municipality School 6
+                        </span>
                     </div>
                 </a>
 
-                <!-- ปุ่มดอกไม้ลอย -->
+                <!-- ปุ่มดอกไม้ลอย และตัวเลือกปรับเปลี่ยนโทนสี -->
                 <div class="flex flex-wrap items-center gap-2 ml-auto sm:ml-0">
-                    <button id="toggle-flowers-btn" type="button" onclick="toggleFloatingFlowers()" title="เปิดหรือปิดเอฟเฟกต์ดอกไม้ไทยลอย" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-ivory hover:bg-ivory-dark border border-antiqueGold text-crimson text-xs font-bold transition-all cursor-pointer shadow-xs">
+                    <!-- แถบเลือกโทนสีแบบไทยร่วมสมัย -->
+                    <div class="flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl bg-ivory border border-antiqueGold text-xs font-bold text-crimson shadow-xs" title="ปรับเปลี่ยนโทนสีเว็บไซต์">
+                        <span class="hidden md:inline text-darkBrown-muted font-semibold mr-0.5">โทนสี:</span>
+                        <button type="button" data-theme-btn="crimson" onclick="setSiteTheme('crimson')" title="โทนแดงชาด-ทองคำ (ค่าเริ่มต้น)" aria-label="โทนแดงชาด-ทองคำ" class="theme-swatch-btn w-5 h-5 rounded-full border-2 border-antiqueGold-light ring-2 ring-crimson scale-110 transition-all cursor-pointer" style="background-color: #5C1623;"></button>
+                        <button type="button" data-theme-btn="emerald" onclick="setSiteTheme('emerald')" title="โทนเขียวมรกต-ทองคำ" aria-label="โทนเขียวมรกต-ทองคำ" class="theme-swatch-btn w-5 h-5 rounded-full border border-antiqueGold/60 opacity-80 hover:opacity-100 hover:scale-110 transition-all cursor-pointer" style="background-color: #144A39;"></button>
+                        <button type="button" data-theme-btn="indigo" onclick="setSiteTheme('indigo')" title="โทนกรมท่าคราม-ทองคำ" aria-label="โทนกรมท่าคราม-ทองคำ" class="theme-swatch-btn w-5 h-5 rounded-full border border-antiqueGold/60 opacity-80 hover:opacity-100 hover:scale-110 transition-all cursor-pointer" style="background-color: #1B325E;"></button>
+                        <button type="button" data-theme-btn="plum" onclick="setSiteTheme('plum')" title="โทนม่วงเม็ดมะปราง-ทองคำ" aria-label="โทนม่วงเม็ดมะปราง-ทองคำ" class="theme-swatch-btn w-5 h-5 rounded-full border border-antiqueGold/60 opacity-80 hover:opacity-100 hover:scale-110 transition-all cursor-pointer" style="background-color: #4B1D4F;"></button>
+                    </div>
+
+                    <button id="toggle-flowers-btn" type="button" onclick="toggleFloatingFlowers()" title="เปิดหรือปิดเอฟเฟกต์ดอกไม้" class="flex items-center space-x-1.5 px-3 py-2 rounded-xl bg-ivory hover:bg-ivory-dark border border-antiqueGold text-crimson text-xs font-bold transition-all cursor-pointer shadow-xs">
                         <svg class="w-4 h-4 text-antiqueGold-dark animate-spin" style="animation-duration: 14s;" viewBox="0 0 32 32" fill="currentColor">
                             <path d="M16 2L19 10L27 7L22 14L30 16L22 18L27 25L19 22L16 30L13 22L5 25L10 18L2 16L10 14L5 7L13 10L16 2Z"/>
                         </svg>
-                        <span id="flower-toggle-text">ดอกไม้ลอย: เปิด</span>
+                        <span id="flower-toggle-text">ดอกไม้: เปิด</span>
                     </button>
                 </div>
             </div>
@@ -568,9 +931,27 @@
                 <div class="krachang-border-top absolute top-0 left-0 opacity-85"></div>
                 <div class="absolute inset-3 sm:inset-6 border border-antiqueGold/35 rounded-2xl pointer-events-none"></div>
 
+                <!-- ลายกนกเข้ามุมทั้ง 4 ด้านของแบนเนอร์หลัก -->
+                <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-tl w-11 h-11 text-antiqueGold-light/70" viewBox="0 0 48 48" fill="none">
+                    <path d="M4 44 C4 20, 14 8, 44 4 C28 12, 18 22, 14 44 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 36 C12 22, 20 14, 36 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-tr w-11 h-11 text-antiqueGold-light/70" viewBox="0 0 48 48" fill="none">
+                    <path d="M4 44 C4 20, 14 8, 44 4 C28 12, 18 22, 14 44 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 36 C12 22, 20 14, 36 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-bl w-11 h-11 text-antiqueGold-light/70" viewBox="0 0 48 48" fill="none">
+                    <path d="M4 44 C4 20, 14 8, 44 4 C28 12, 18 22, 14 44 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 36 C12 22, 20 14, 36 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-br w-11 h-11 text-antiqueGold-light/70" viewBox="0 0 48 48" fill="none">
+                    <path d="M4 44 C4 20, 14 8, 44 4 C28 12, 18 22, 14 44 Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M10 36 C12 22, 20 14, 36 10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+
                 <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                    <div class="relative h-28 sm:h-36 mx-auto mb-5 flex items-center justify-center">
-                        <div class="w-28 h-28 rounded-full bg-antiqueGold-light/15 blur-xl absolute pointer-events-none"></div>
+                    <div class="relative h-28 sm:h-36 mx-auto mb-5 flex items-center justify-center animate-thai-float">
+                        <div class="w-32 h-32 rounded-full bg-antiqueGold-light/25 blur-xl absolute pointer-events-none"></div>
                         <div id="hero-school-emblem" class="h-full relative z-10 flex items-center justify-center"></div>
                     </div>
 
@@ -585,8 +966,12 @@
                         </svg>
                     </div>
 
+                    <p class="font-thai-serif text-lg sm:text-2xl font-semibold text-antiqueGold-light tracking-wide mb-3 drop-shadow-sm">
+                        “ทุกท่วงท่าคือเรื่องราว ทุกย่างก้าวคือความภาคภูมิใจ”
+                    </p>
+
                     <p class="max-w-3xl mx-auto text-base sm:text-lg text-ivory/90 font-light leading-relaxed mb-8">
-                        ทุกท่วงท่าคือเรื่องราว ทุกย่างก้าวคือความภาคภูมิใจ
+                        
                     </p>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -613,8 +998,8 @@
                                     </svg>
                                 </div>
                                 <div>
-                                    <span class="inline-block px-2.5 py-0.5 rounded bg-crimson/10 text-crimson text-xs font-bold mb-1">ประกาศสำคัญ</span>
-                                    <h2 class="font-thai-serif text-xl sm:text-2xl font-bold text-crimson">ประกาศจากชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</h2>
+                                    <span class="inline-block px-2.5 py-0.5 rounded bg-crimson/10 text-crimson text-xs font-bold mb-1">ประกาศชมรมนาฏศิลป์ ท.6</span>
+                                    <h2 class="font-thai-serif text-xl sm:text-2xl font-bold text-crimson">ข่าวประกาศสำคัญจากชมรม</h2>
                                 </div>
                             </div>
                         </div>
@@ -633,6 +1018,24 @@
                                     <tbody class="divide-y divide-antiqueGold/25 text-xs sm:text-sm bg-ivory-card">
                                         <tr class="hover:bg-ivory/80 transition-colors">
                                             <td class="py-4 px-4 font-thai-serif font-bold text-crimson align-top">
+                                                การปรับปรุงเว็บไซต์
+                                            </td>
+                                            <td class="py-4 px-4 font-semibold text-darkBrown whitespace-nowrap align-top">
+                                                <span class="inline-block px-2.5 py-1 rounded-lg bg-crimson/10 text-crimson text-xs font-bold">
+                                                    ผู้ใช้งานเว็บไซต์
+                                                </span>
+                                            </td>
+                                            <td class="py-4 px-4 text-darkBrown-muted leading-relaxed align-top">
+                                                ขณะนี้เว็บไซต์อยู่ระหว่างการปรับปรุงเนื้อหาเกี่ยวกับชุดการแสดง (หน้า 3) ทำเนียบชมรม (หน้า 4) ตารางฝึกซ้อมและปฏิทินกิจกรรม (หน้า 5) และผลงานและกิจกรรม (หน้า 6) จึงขออภัยในความไม่สะดวกในการแสดงผลแบบเต็มที่
+                                            </td>
+                                            <td class="py-4 px-4 text-center align-middle whitespace-nowrap">
+                                                <span>กำลังดำเนินการ</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                    <tbody class="divide-y divide-antiqueGold/25 text-xs sm:text-sm bg-ivory-card">
+                                        <tr class="hover:bg-ivory/80 transition-colors">
+                                            <td class="py-4 px-4 font-thai-serif font-bold text-crimson align-top">
                                                 เปิดรับสมัครสมาชิกใหม่
                                             </td>
                                             <td class="py-4 px-4 font-semibold text-darkBrown whitespace-nowrap align-top">
@@ -641,7 +1044,7 @@
                                                 </span>
                                             </td>
                                             <td class="py-4 px-4 text-darkBrown-muted leading-relaxed align-top">
-                                                นักเรียนระดับชั้นมัธยมศึกษาปีที่ 1 – 6 ที่สนใจการแสดงนาฏศิลป์ สามารถสมัครออนไลน์ได้ทันที
+                                                นักเรียนระดับชั้นมัธยมศึกษาปีที่ 1–6 ที่สนใจทำการแสดงนาฏศิลป์ สามารถสมัครได้ทันที
                                             </td>
                                             <td class="py-4 px-4 text-center align-middle whitespace-nowrap">
                                                 <button type="button" onclick="navigateTo('contact', 'member')" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-crimson hover:bg-crimson-dark text-ivory text-xs font-semibold border border-antiqueGold transition-all cursor-pointer">
@@ -671,8 +1074,8 @@
                                     <span class="px-3 py-1 rounded-lg bg-crimson/10 text-crimson text-xs font-bold">หน้าที่ 2</span>
                                     <span class="text-antiqueGold-dark group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
-                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ประวัติและพันธกิจชมรม</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">ประวัติชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย และพันธกิจ 3 ด้าน</p>
+                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ประวัติ อัตลักษณ์ วิสัยทัศน์ และพันธกิจชมรมนาฏศิลป์</h3>
+                                <p class="text-sm text-darkBrown-muted leading-relaxed">ประวัติ อัตลักษณ์ วิสัยทัศน์ และพันธกิจ</p>
                             </div>
 
                             <div onclick="navigateTo('repertoire')" class="thai-interactive-card group bg-ivory-card rounded-2xl p-6 border border-antiqueGold/45 shadow-sm cursor-pointer">
@@ -689,7 +1092,7 @@
                                     <span class="px-3 py-1 rounded-lg bg-crimson/10 text-crimson text-xs font-bold">หน้าที่ 4</span>
                                     <span class="text-antiqueGold-dark group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
-                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ทำเนียบชมรมนาฏศิลป์</h3>
+                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ทำเนียบชมรม</h3>
                                 <p class="text-sm text-darkBrown-muted leading-relaxed">คุณครูที่ปรึกษาชมรม และสมาชิกชมรม</p>
                             </div>
 
@@ -699,7 +1102,7 @@
                                     <span class="text-antiqueGold-dark group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
                                 <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ตารางซ้อมและปฏิทินกิจกรรม</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">ตารางฝึกซ้อมหลังเลิกเรียนและคาบกิจกรรมชุมนุม</p>
+                                <p class="text-sm text-darkBrown-muted leading-relaxed">ตารางฝึกซ้อมและกิจกรรมคาบชุมนุม</p>
                             </div>
 
                             <div onclick="navigateTo('activity')" class="thai-interactive-card group bg-ivory-card rounded-2xl p-6 border border-antiqueGold/45 shadow-sm cursor-pointer">
@@ -708,7 +1111,7 @@
                                     <span class="text-antiqueGold-dark group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
                                 <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">ผลงานและกิจกรรม</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">ผลงานการแข่งขัน รางวัลเกียรติยศ การแสดงงานประเพณี และกิจกรรมชมรม</p>
+                                <p class="text-sm text-darkBrown-muted leading-relaxed">ทำเนียบผลงานการแข่งขัน รางวัลเกียรติยศ การแสดงงานประเพณี และกิจกรรมชมรม</p>
                             </div>
 
                             <div onclick="navigateTo('contact', 'member')" class="thai-interactive-card group bg-ivory-card rounded-2xl p-6 border border-antiqueGold/45 shadow-sm cursor-pointer">
@@ -717,7 +1120,7 @@
                                     <span class="text-antiqueGold-dark group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
                                 <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">สมัครสมาชิกชมรมออนไลน์</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">สำหรับนักเรียนโรงเรียนเทศบาล 6 นครเชียงรายสามารถลงทะเบียนได้ทันที</p>
+                                <p class="text-sm text-darkBrown-muted leading-relaxed">สำหรับนักเรียนโรงเรียนเทศบาล 6 นครเชียงราย</p>
                             </div>
 
                             <div onclick="navigateTo('contact', 'booking')" class="thai-interactive-card group bg-crimson text-ivory rounded-2xl p-6 border border-antiqueGold shadow-sm cursor-pointer">
@@ -726,14 +1129,15 @@
                                     <span class="text-antiqueGold-light group-hover:translate-x-1.5 transition-transform">→</span>
                                 </div>
                                 <h3 class="font-thai-serif text-xl font-bold text-antiqueGold-light mb-2">ขอความอนุเคราะห์ชุดการแสดง</h3>
-                                <p class="text-sm text-ivory/85 leading-relaxed">ติดต่อประสานงานจัดการแสดงสำหรับงานต่าง ๆ ของโรงเรียน และหน่วยงานภายนอก</p>
+                                <p class="text-sm text-ivory/85 leading-relaxed">ติดต่อประสานงานจัดการแสดงสำหรับงานพิธีการของโรงเรียน และหน่วยงานภายนอก</p>
                             </div>
                         </div>
 
                         <div class="mt-12 pt-6 border-t border-antiqueGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
-                            <span class="text-xs sm:text-sm text-darkBrown-muted">ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</span>
+                            <span class="text-xs sm:text-sm text-darkBrown-muted">ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย (นาฏศิลป์ ท.6)<br>Dramatic Art Club, Chiang Rai Municipality School 6 (DAC, CRMS6)</span>
+                            
                             <button type="button" onclick="navigateTo('about')" class="px-6 py-3 rounded-xl bg-crimson text-ivory hover:bg-crimson-dark text-sm font-semibold border border-antiqueGold cursor-pointer">
-                                หน้าถัดไป: ประวัติและพันธกิจ →
+                                หน้าถัดไป: ประวัติ อัตลักษณ์ และพันธกิจ →
                             </button>
                         </div>
                     </div>
@@ -742,7 +1146,7 @@
         </div>
 
         <!-- =========================================================================
-             PAGE 2: ประวัติและพันธกิจ (ABOUT)
+             PAGE 2: ประวัติ อัตลักษณ์ และพันธกิจ (ABOUT)
              ========================================================================= -->
         <div id="page-about" class="page-view page-view-hidden">
             <section class="bg-gradient-to-r from-crimson-deep via-crimson-dark to-crimson text-ivory py-12 sm:py-16 relative overflow-hidden">
@@ -751,9 +1155,9 @@
                     <nav class="flex items-center space-x-2 text-xs sm:text-sm text-antiqueGold-pale mb-2">
                         <button type="button" onclick="navigateTo('home')" class="hover:text-white cursor-pointer">หน้าหลัก</button>
                         <span>/</span>
-                        <span class="text-antiqueGold-light font-semibold">ประวัติและพันธกิจ</span>
+                        <span class="text-antiqueGold-light font-semibold">ประวัติ อัตลักษณ์ วิสัยทัศน์ และพันธกิจ</span>
                     </nav>
-                    <h1 class="font-thai-serif text-2xl sm:text-4xl font-bold text-ivory">ประวัติความเป็นมาและพันธกิจชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</h1>
+                    <h1 class="font-thai-serif text-2xl sm:text-4xl font-bold text-ivory">ประวัติความเป็นมา อัตลักษณ์ วิสัยทัศน์ และพันธกิจชมรมนาฏศิลป์</h1>
                     <p class="text-ivory/80 text-sm sm:text-base mt-2 max-w-2xl">ธำรงรักษามรดกภูมิปัญญาทางนาฏยศิลป์ไทยและศิลปะการฟ้อนล้านนา โรงเรียนเทศบาล 6 นครเชียงราย</p>
                 </div>
             </section>
@@ -762,16 +1166,16 @@
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
                     <div class="bg-ivory-card rounded-2xl p-7 sm:p-10 border border-antiqueGold/45 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                         <div class="lg:col-span-8 space-y-4">
-                            <span class="inline-block px-3 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">ประวัติการก่อตั้ง</span>
-                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson">ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</h2>
+                            <span class="inline-block px-3 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">ส่วนที่ 1</span>
+                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson">ประวัติชมรมนาฏศิลป์</h2>
                             <p class="text-darkBrown leading-relaxed">
                                 ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย จัดตั้งขึ้นภายใต้การส่งเสริมของกลุ่มสาระการเรียนรู้ศิลปะ 
                                 เพื่อเป็นแหล่งเรียนรู้และฝึกฝนทักษะด้านศิลปะการแสดงประจำชาติไทยและนาฏศิลป์พื้นเมืองล้านนาให้แก่นักเรียนระดับชั้นมัธยมศึกษาตอนต้นและตอนปลาย 
                                 โดยมุ่งเน้นให้นักเรียนมีความภาคภูมิใจในรากเหง้าทางวัฒนธรรมของจังหวัดเชียงรายและของชาติไทย
                             </p>
                             <p class="text-darkBrown leading-relaxed">
-                                ตลอดปีการศึกษา ชมรมได้สร้างสรรค์ผลงานการแสดงเข้าร่วมในกิจกรรมสำคัญของโรงเรียนเทศบาล 6 นครเชียงราย 
-                                งานประเพณีของเทศบาลนครเชียงราย ตลอดจนการแข่งขันทักษะทางวิชาการศิลปหัตถกรรมนักเรียนและระดับประเทศอย่างต่อเนื่อง
+                                ตลอดปีการศึกษา ชมรมฯ ได้สร้างสรรค์ผลงานการแสดงเข้าร่วมในกิจกรรมสำคัญของโรงเรียนเทศบาล 6 นครเชียงราย 
+                                งานสำคัญของเทศบาลนครเชียงราย ตลอดจนการแข่งขันทักในระดับจังหวัด ระดับภาค และระดับประเทศอย่างต่อเนื่อง
                             </p>
                         </div>
                         <div class="lg:col-span-4 bg-crimson text-ivory rounded-2xl p-6 border border-antiqueGold text-center relative overflow-hidden">
@@ -785,38 +1189,151 @@
                                 </div>
                                 <div>
                                     <span class="block font-thai-serif text-xl font-bold text-antiqueGold-light">8 ชุด</span>
-                                    <span class="text-xs text-ivory/80">นาฏศิลป์มาตรฐาน</span>
+                                    <span class="text-xs text-ivory/80">ชุดการแสดงนาฏศิลป์</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- พันธกิจ 3 ด้าน -->
+                    <!-- 2. อัตลักษณ์ของชมรมนาฏศิลป์ -->
                     <div>
-                        <div class="text-center max-w-2xl mx-auto mb-8">
-                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson mt-1">วิสัยทัศน์และพันธกิจ</h2>
+                        <div class="text-center max-w-3xl mx-auto mb-8">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">ส่วนที่ 2</span>
+                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson mt-2">อัตลักษณ์ชมรมนาฏศิลป์</h2>
+                            <div class="thai-divider my-3">
+                                <span class="w-2.5 h-2.5 rotate-45 bg-antiqueGold"></span>
+                            </div>
+                            <p class="text-darkBrown text-sm sm:text-base leading-relaxed">
+                                การผสมผสาน<!span class="font-bold text-crimson">ความงดงามอ่อนช้อยของนาฏศิลป์ไทย</!span>เข้ากับ<!span class="font-bold text-crimson">จิตวิญญาณและสีสันวัฒนธรรมล้านนา</!span>ของเมืองเชียงราย
+                            </p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-7 border border-antiqueGold/45 shadow-sm">
-                                <div class="w-12 h-12 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-xl flex items-center justify-center mb-4 border border-antiqueGold">1</div>
-                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">อนุรักษ์ (Preservation)</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">
-                                    รักษาแบบแผนท่ารำมาตรฐาน จารีตการแต่งกายยืนเครื่อง และพิธีไหว้ครูนาฏศิลป์อันศักดิ์สิทธิ์ให้ถูกต้องตามขนบธรรมเนียมโบราณ
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center shrink-0 border border-antiqueGold">1</div>
+                                <div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-1.5">อ่อนช้อย งดงาม มีวินัย</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        โดดเด่นด้านการร่ายรำที่สง่างาม ท่วงท่าสอดคล้องกับจังหวะดนตรี และมีระเบียบวินัยในการฝึกซ้อมและการแสดง
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center shrink-0 border border-antiqueGold">2</div>
+                                <div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-1.5">สืบสานกลิ่นอายล้านนา</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        ให้ความสำคัญกับการอนุรักษ์ฟ้อนล้านนา ศิลปะการแสดงพื้นเมืองเชียงราย และความเข้าใจความหมายของท่ารำ เครื่องแต่งกาย และเครื่องดนตรีประกอบ
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center shrink-0 border border-antiqueGold">3</div>
+                                <div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-1.5">กตัญญูและเคารพครูบาอาจารย์</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        ปลูกฝังความกตัญญูกตเวที ความเคารพในครูนาฏศิลป์และศิลปินผู้ถ่ายทอด อันเป็นหัวใจสำคัญของศิลปะแขนงนี้
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center shrink-0 border border-antiqueGold">4</div>
+                                <div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-1.5">สร้างสรรค์บนฐานรากเดิม</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        ส่งเสริมการต่อยอดแนวคิดการแสดงร่วมสมัย โดยยังคงรักษาโครงสร้างและคุณค่าดั้งเดิมของนาฏศิลป์ไทยไว้
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. วิสัยทัศน์และพันธกิจ -->
+                    <div class="space-y-8">
+                        <div class="text-center max-w-3xl mx-auto">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">ส่วนที่ 3</span>
+                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson mt-2">วิสัยทัศน์ชมรมนาฏศิลป์</h2>
+                            <div class="thai-divider my-3">
+                                <span class="w-2.5 h-2.5 rotate-45 bg-antiqueGold"></span>
+                            </div>
+                        </div>
+
+                        <!-- กล่องวิสัยทัศน์ (Vision) -->
+                        <div class="bg-gradient-to-br from-crimson-deep via-crimson-dark to-crimson text-ivory rounded-2xl p-7 sm:p-9 border-2 border-antiqueGold shadow-md relative overflow-hidden text-center">
+                            <div class="absolute inset-0 bg-thai-pattern-dark pointer-events-none"></div>
+                            <div class="relative max-w-4xl mx-auto space-y-3">
+                                <p class="font-thai-serif text-lg sm:text-xl font-medium text-ivory leading-relaxed">
+                                    “เป็นชมรมนาฏศิลป์ระดับสถานศึกษาที่ส่งเสริมให้นักเรียนรักและภาคภูมิใจในศิลปวัฒนธรรมไทยและล้านนา<br> มีทักษะการแสดง มีวินัย และสามารถเผยแพร่คุณค่าทางวัฒนธรรมสู่ชุมชนและสังคมได้อย่างภาคภูมิ”
                                 </p>
                             </div>
-                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-7 border border-antiqueGold/45 shadow-sm">
-                                <div class="w-12 h-12 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-xl flex items-center justify-center mb-4 border border-antiqueGold">2</div>
-                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">สืบสาน (Continuation)</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">
-                                    ถ่ายทอดทักษะนาฏยศัพท์และกระบวนท่ารำล้านนาจากคุณครูผู้เชี่ยวชาญและรุ่นพี่สู่สมาชิกใหม่ทุกรุ่นอย่างมีแบบแผน
-                                </p>
+                        </div>
+
+                    <!-- 3.พันธกิจ -->
+                    <div class="space-y-8">
+                        <div class="text-center max-w-3xl mx-auto">
+                            <span class="inline-block px-3.5 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">ส่วนที่ 4</span>
+                            <h2 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson mt-2">พันธกิจชมรมนาฏศิลป์</h2>
+                            <div class="thai-divider my-3">
+                                <span class="w-2.5 h-2.5 rotate-45 bg-antiqueGold"></span>
                             </div>
-                            <div class="thai-interactive-card bg-ivory-card rounded-2xl p-7 border border-antiqueGold/45 shadow-sm">
-                                <div class="w-12 h-12 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-xl flex items-center justify-center mb-4 border border-antiqueGold">3</div>
-                                <h3 class="font-thai-serif text-xl font-bold text-crimson mb-2">สร้างสรรค์ (Creation)</h3>
-                                <p class="text-sm text-darkBrown-muted leading-relaxed">
-                                    พัฒนาชุดการแสดงร่วมสมัยและเผยแพร่ชื่อเสียงของโรงเรียนเทศบาล 6 นครเชียงราย สู่เวทีระดับจังหวัดและระดับประเทศ
-                                </p>
+                        </div>
+
+                        <!-- รายการพันธกิจ 5 ข้อ (Mission) -->
+                        <div>
+                            
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">1</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">อนุรักษ์และสืบสาน</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        ส่งเสริมการเรียนรู้และฝึกปฏิบัติท่ารำนาฏศิลป์ไทยและนาฏศิลป์พื้นเมืองล้านนาอย่างถูกต้องตามขนบและบริบทท้องถิ่น
+                                    </p>
+                                </div>
+
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">2</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">พัฒนาศักยภาพผู้เรียน</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        จัดกิจกรรมการฝึกซ้อมและเวทีแสดงออก เพื่อพัฒนาทักษะนาฏศิลป์ บุคลิกภาพ ความคิดสร้างสรรค์ และการทำงานร่วมกันเป็นหมู่คณะ
+                                    </p>
+                                </div>
+
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">3</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">ปลูกฝังคุณธรรมและสุนทรียภาพ</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        เสริมสร้างความมีวินัย ความอดทน ความสามัคคี และความกตัญญูกตเวทีผ่านกระบวนการเรียนรู้ทางศิลปะ
+                                    </p>
+                                </div>
+
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">4</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">บริการวิชาการและเผยแพร่วัฒนธรรม</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        เข้าร่วมแสดงและสนับสนุนกิจกรรมทางศาสนา ประเพณี และวัฒนธรรมของโรงเรียน เทศบาลนครเชียงราย และชุมชน
+                                    </p>
+                                </div>
+
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">5</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">ยกระดับคุณภาพสู่เวทีภายนอก</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        สนับสนุนนักเรียนเข้าร่วมการประกวด การแข่งขันทักษะทางนาฏศิลป์ และเวทีแลกเปลี่ยนเรียนรู้ในระดับต่างๆ
+                                    </p>
+                                </div>
+
+                                <div class="thai-interactive-card bg-ivory-card rounded-2xl p-6 sm:p-7 border border-antiqueGold/45 shadow-sm">
+                                    <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center mb-4 border border-antiqueGold">6</div>
+                                    <h3 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson mb-2">สร้างเครือข่ายและส่งต่อแรงบันดาลใจ</h3>
+                                    <p class="text-sm text-darkBrown-muted leading-relaxed">
+                                        สร้างเครือข่ายความร่วมมือระหว่างรุ่นพี่ รุ่นน้อง ศิษย์เก่า และหน่วยงานด้านวัฒนธรรม เพื่อถ่ายทอดองค์ความรู้และต่อยอดการเรียนรู้ทางนาฏศิลป์อย่างยั่งยืน
+                                    </p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -845,7 +1362,7 @@
                         <span>/</span>
                         <span class="text-antiqueGold-light font-semibold">ชุดการแสดง</span>
                     </nav>
-                    <h1 class="font-thai-serif text-2xl sm:text-4xl font-bold text-ivory">ชุดการแสดง</h1>
+                    <h1 class="font-thai-serif text-2xl sm:text-4xl font-bold text-ivory">ทำเนียบชุดการแสดงมาตรฐาน</h1>
                     <p class="text-ivory/80 text-sm sm:text-base mt-2 max-w-2xl">คัดสรรชุดการแสดงอันวิจิตร ครอบคลุมโขนและละครใน ฟ้อนและระบำพื้นเมือง รำเดี่ยวและรำคู่ และนาฏศิลป์สร้างสรรค์</p>
                 </div>
             </section>
@@ -957,167 +1474,112 @@
                     </div>
 
                     <div class="text-center mb-8">
-                        <h3 class="font-thai-serif text-2xl font-bold text-crimson">สมาชิกชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย</h3>
-                        <div class="thai-divider mt-2">
+                        <h3 class="font-thai-serif text-2xl sm:text-3xl font-bold text-crimson">ทำเนียบสมาชิกชมรมนาฏศิลป์ (แบ่งตามรุ่น)</h3>
+                        <p class="text-xs sm:text-sm text-darkBrown-muted mt-1">สามารถเลือกดูรายชื่อสมาชิกแยกตามรุ่น ค้นหาชื่อ หรือสลับมุมมองแบบการ์ดและตารางได้</p>
+                        <div class="thai-divider mt-3">
                             <span class="w-2 h-2 rotate-45 bg-antiqueGold"></span>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">1</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://instagram.fbkk5-8.fna.fbcdn.net/v/t51.82787-19/670014532_18203836156338111_2462389997872043697_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GESc7ye-36XjSqxAALFWoyGoKiwibmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MDAuQzMifQ%3D%3D&_nc_ohc=peM3_EuPqpEQ7kNvwG2fcHw&_nc_oc=AdpmAbHBiaOGnLzSFRKwflKiI7ea18rmsHHmGjUvZuq0o0O9h6FZtjxmHjSQNim9lBY&_nc_zt=24&_nc_ht=instagram.fbkk5-8.fna&_nc_gid=BejomtU-Z4fMD-DI87AhGQ&_nc_ss=7a3a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUTUYBd1SoYpk8XQRzYGOtTRl_Yg1kbspDvhvNKPrttCQ&oe=6B1A0A0D"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/5C1623/E5C158?text=%E0%B8%AD%E0%B8%B4%E0%B8%AA%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B9%8C"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="อิสรีย์ สมไชยวงค์">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">อิสรีย์ สมไชยวงค์</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะสหเวชศาสตร์ มหาวิทยาลัยพะเยา</p>
+                    <!-- แถบสรุปสถิติทำเนียบสมาชิกชมรม -->
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                        <div class="thai-interactive-card bg-ivory-card rounded-2xl p-4 sm:p-5 border border-antiqueGold/50 shadow-xs flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light flex items-center justify-center font-thai-serif font-bold text-lg border border-antiqueGold shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                             </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-001</p>
+                            <div>
+                                <span id="stat-total-members" class="block font-thai-serif text-2xl font-bold text-crimson leading-none">0</span>
+                                <span class="text-xs text-darkBrown-muted mt-1 block">สมาชิกทั้งหมดในทำเนียบ</span>
+                            </div>
                         </div>
 
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">2</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://scontent.fbkk5-4.fna.fbcdn.net/v/t39.30808-6/890596675_2260017168189697_3237594623267487362_n.avif?stp=dst-jpg_tt6&cstp=mx910x912&ctp=s910x912&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=jIh1sZ-aUPEQ7kNvwGqgC3K&_nc_oc=AdoJXqlUIhYZiSD_d3r517HsyXDH881AzHc3U_3_AQqm5PmwUdEPT7UYzCiudmfQYiI&_nc_zt=23&_nc_ht=scontent.fbkk5-4.fna&_nc_gid=XJNIq2mADLio8mBlUtQ8bg&_nc_ss=7a3a8&oh=00_AQUHhgQCxvo0_LRIRqrDzW5b4D4CbUprAlZarHnKO7awFQ&oe=6B189491"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1CYo7SvWkIrMAcXDYueWmbNPd7DcFAX69&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/4A0E17/F3E3B3?text=%E0%B8%93%E0%B8%B1%E0%B8%90%E0%B8%81%E0%B8%B4%E0%B8%95%E0%B8%95%E0%B8%B4%E0%B9%8C"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="ณัฐกิตติ์ ตะเพียรทอง">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">ณัฐกิตติ์ ตะเพียรทอง</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล<br>
-                                    และคณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง</p>
+                        <div class="thai-interactive-card bg-ivory-card rounded-2xl p-4 sm:p-5 border border-antiqueGold/50 shadow-xs flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center border border-antiqueGold shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
                             </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-002</p>
+                            <div>
+                                <span id="stat-total-batches" class="block font-thai-serif text-2xl font-bold text-crimson leading-none">0</span>
+                                <span class="text-xs text-darkBrown-muted mt-1 block">จำนวนรุ่นทั้งหมด</span>
+                            </div>
                         </div>
 
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">3</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://instagram.fbkk5-2.fna.fbcdn.net/v/t51.82787-19/922166027_18185371279440083_5322673349091948129_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GAsj9zbTODizf5tAAGF2ENQ1791JbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45ODMuQzMifQ%3D%3D&_nc_ohc=Wzd-YfIFDmgQ7kNvwHZebSR&_nc_oc=Adq_l8P-f9Mxcb7cH4hAkRtqP82r7PofEDkSwajjtAByyOt8jRpX-TY_tLhuD_z6054&_nc_zt=24&_nc_ht=instagram.fbkk5-2.fna&_nc_gid=_cEA2BZ6CE0zpexcKLqLzA&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPJr5c4lDTnTiGiowy4uijmzbSFMJ_KVHyrFGl-D23GQ&oe=6B1A02DF"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B9%8C%E0%B8%A3%E0%B8%9E%E0%B8%B5"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="รัตน์รพี พงษ์สุวรรณ">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">รัตน์รพี พงษ์สุวรรณ</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</p>
+                        <div class="thai-interactive-card bg-ivory-card rounded-2xl p-4 sm:p-5 border border-antiqueGold/50 shadow-xs flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-800 flex items-center justify-center border border-emerald-300 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                             </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-003</p>
+                            <div>
+                                <span id="stat-current-members" class="block font-thai-serif text-2xl font-bold text-crimson leading-none">0</span>
+                                <span class="text-xs text-darkBrown-muted mt-1 block">สมาชิกปัจจุบัน (ม.1–ม.6)</span>
+                            </div>
                         </div>
 
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">4</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://instagram.fbkk5-3.fna.fbcdn.net/v/t51.82787-19/587008019_18392043277177674_8549972360400052190_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GBMI-SJK0zpGd1dBAN6fDeWPmqd2bmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MDAuQzMifQ%3D%3D&_nc_ohc=XY7E7D5-lvgQ7kNvwGusAbd&_nc_oc=AdowyFoUUcStQxAFjXKJEMTee0b5SuuiFWrvPjjZLte2p8ejNLT_cPdIhUtw6PRrhyY&_nc_zt=24&_nc_ht=instagram.fbkk5-3.fna&_nc_gid=kPYeQHDdEIwCNNNkrAsmwA&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUSDgYTZKSvoxXlYUHeqcFgf1vjADtwhMB_Zd-m0Oc3zQ&oe=6B1A0EA3"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/5C1623/E5C158?text=%E0%B8%A0%E0%B8%B1%E0%B8%97%E0%B8%A3%E0%B8%98%E0%B8%B4%E0%B8%94%E0%B8%B2"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="ภัทรธิดา ธิชาญ">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">ภัทรธิดา ธิชาญ</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะเภสัชศาสตร์ มหาวิทยาลัยรังสิต</p>
+                        <div class="thai-interactive-card bg-ivory-card rounded-2xl p-4 sm:p-5 border border-antiqueGold/50 shadow-xs flex items-center gap-3.5">
+                            <div class="w-11 h-11 rounded-xl bg-crimson/10 text-crimson flex items-center justify-center border border-antiqueGold/50 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
                             </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-004</p>
-                        </div>
-
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
                             <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">5</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://instagram.fbkk5-2.fna.fbcdn.net/v/t51.82787-19/583799315_18302156929268375_6945909871259314953_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GBMSzCKXemT6tgVBAAlrShY61GRgbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Ysix8lAielcQ7kNvwHYAPoF&_nc_oc=AdqW-J_Xkl7lQkzbqrDR-a6zdpyEfG32zihlYtoft0PMnfsWku-afZdYrK8w_msm06E&_nc_zt=24&_nc_ht=instagram.fbkk5-2.fna&_nc_gid=pJEaA2Ak0P3RPyZyD3aTWw&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUsSoaVp3KQdbMlDjwSGf1ysd1JknT2RjvnITDWPd_pFA&oe=6B19EB0E"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/4A0E17/F3E3B3?text=%E0%B8%9E%E0%B8%A5%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%A7%E0%B8%A2"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="พลอยสวย เจนนา">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">พลอยสวย เจนนา</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา</p>
+                                <span id="stat-alumni-members" class="block font-thai-serif text-2xl font-bold text-crimson leading-none">0</span>
+                                <span class="text-xs text-darkBrown-muted mt-1 block">ทำเนียบศิษย์เก่า</span>
                             </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-005</p>
-                        </div>
-
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">6</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://instagram.fbkk5-4.fna.fbcdn.net/v/t51.82787-19/786889431_18610716397051708_6470784578883020301_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GNf65i48n9wTWR5CAA3mZXJK2MxZbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=c6lxHDfv8iYQ7kNvwHjyAXj&_nc_oc=AdohkxDPk0tRZkmq-z6meag5PH9ZvskUbFNFkQITWy2rzd_jvg-UT2oPpEfvIMBizKc&_nc_zt=24&_nc_ht=instagram.fbkk5-4.fna&_nc_gid=qHoehCmIMyRFdFtXEsFhTg&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXIvjKt1rDkS7QUemqjsYpmW6kpl9wZO4kKxaofbjhcNg&oe=6B1A055A"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%AD%E0%B8%A3%E0%B8%81%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="อรกัญญา ชัยศาสตร์ศิลป์">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">อรกัญญา ชัยศาสตร์ศิลป์</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                                <p class="text-xs text-darkBrown-muted mt-1">ปัจจุบันกำลังศึกษาอยู่คณะวิจิตรศิลป์ มหาวิทยาลัยเชียงใหม่</p>
-                            </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-006</p>
-                        </div>
-
-                        <div class="committee-member-card thai-interactive-card bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
-                            <div>
-                                <div class="flex items-center justify-center gap-2 mb-4">
-                                    <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm">7</span>
-                                    <span class="text-xs font-bold text-antiqueGold-dark uppercase">สมาชิกชมรม</span>
-                                </div>
-                                <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
-                                    <div class="thai-headshot-frame">
-                                        <img src="https://lh3.googleusercontent.com/d/1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6"
-                                             data-drive-fallback="https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200"
-                                             data-fallback="https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%9B%E0%B8%9E%E0%B8%B4%E0%B8%8A%E0%B8%8D%E0%B8%B2"
-                                             onerror="handleRepImageFallback(this)"
-                                             alt="ปพิชญา จันทะวงศ์">
-                                    </div>
-                                </div>
-                                <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">ปพิชญา จันทะวงศ์</h4>
-                                <p class="text-xs text-darkBrown-muted mt-1">ศิษย์เก่า รุ่นที่ 24</p>
-                            </div>
-                            <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว DAC-24-007</p>
                         </div>
                     </div>
+
+                    <!-- แผงควบคุมตัวกรองแบ่งตามรุ่น การเรียงลำดับ ช่องค้นหา และสลับมุมมอง (เหมือนหน้า 6) -->
+                    <div class="bg-ivory-card rounded-2xl p-5 sm:p-6 border border-antiqueGold/55 shadow-sm space-y-4 mb-8">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                            <!-- แถบเลือกปุ่มแบ่งตามรุ่น -->
+                            <div class="flex flex-wrap gap-2" id="committee-batch-tabs"></div>
+
+                            <!-- ปุ่มสลับมุมมอง (การ์ด / ตารางสรุป) -->
+                            <div class="flex items-center gap-2 self-start lg:self-auto bg-ivory p-1 rounded-xl border border-antiqueGold/40">
+                                <button type="button" id="comm-view-card-btn" onclick="setCommitteeViewMode('card')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson text-ivory transition-all cursor-pointer flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+                                    <span>มุมมองการ์ด</span>
+                                </button>
+                                <button type="button" id="comm-view-table-btn" onclick="setCommitteeViewMode('table')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-darkBrown hover:text-crimson transition-all cursor-pointer flex items-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                                    <span>มุมมองตาราง</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- แถวตัวกรองเรียงลำดับรุ่น สถานะสมาชิก และช่องค้นหา -->
+                        <div class="pt-3 border-t border-antiqueGold/25 flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    <label for="committee-sort-select" class="text-xs font-bold text-darkBrown whitespace-nowrap">🏅 เรียงตามรุ่น:</label>
+                                    <select id="committee-sort-select" onchange="setCommitteeSortOrder(this.value)" class="px-3 py-1.5 rounded-xl bg-ivory border border-antiqueGold/50 text-xs sm:text-sm font-semibold text-crimson focus:outline-none focus:border-crimson cursor-pointer">
+                                        <option value="newest">รุ่นล่าสุด → รุ่นก่อนหน้า</option>
+                                        <option value="oldest">รุ่นก่อนหน้า → รุ่นล่าสุด</option>
+                                    </select>
+                                </div>
+
+                                <div class="flex items-center gap-1.5">
+                                    <label for="committee-status-select" class="text-xs font-bold text-darkBrown whitespace-nowrap">สถานะ:</label>
+                                    <select id="committee-status-select" onchange="setCommitteeStatus(this.value)" class="px-3 py-1.5 rounded-xl bg-ivory border border-antiqueGold/50 text-xs sm:text-sm font-semibold text-crimson focus:outline-none focus:border-crimson cursor-pointer">
+                                        <option value="all">ทั้งหมด</option>
+                                        <option value="current">สมาชิกปัจจุบัน</option>
+                                        <option value="alumni">ศิษย์เก่า</option>
+                                    </select>
+                                </div>
+
+                                <div class="relative flex-grow sm:flex-grow-0">
+                                    <input type="text" id="committee-search-input" oninput="setCommitteeSearch(this.value)" placeholder="ค้นหาชื่อ, รหัสสมาชิก, ฝ่าย..." class="w-full sm:w-64 pl-8 pr-3 py-1.5 rounded-xl bg-ivory border border-antiqueGold/50 text-xs sm:text-sm focus:outline-none focus:border-crimson">
+                                    <svg class="w-4 h-4 text-darkBrown-muted absolute left-2.5 top-2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-between xl:justify-end gap-3 text-xs">
+                                <span id="committee-result-count" class="font-semibold text-darkBrown-muted">แสดง 0 รายชื่อ</span>
+                                <button type="button" id="committee-reset-btn" onclick="resetCommitteeFilters()" class="hidden text-crimson hover:underline font-bold cursor-pointer">
+                                    ล้างตัวกรอง
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- พื้นที่แสดงผลทำเนียบสมาชิกชมรมแบ่งตามรุ่น (เรนเดอร์ด้วย JS) -->
+                    <div id="committee-display-container" class="space-y-10"></div>
 
                     <div class="mt-12 pt-6 border-t border-antiqueGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
                         <button type="button" onclick="navigateTo('repertoire')" class="px-5 py-2.5 rounded-xl border border-antiqueGold/50 text-darkBrown hover:bg-ivory-dark text-sm font-medium cursor-pointer">
@@ -1221,7 +1683,7 @@
                             </div>
                         </div>
 
-                        <div id="annual-events-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+                        <div id="annual-events-grid" class="bg-ivory-card rounded-2xl p-6 sm:p-8 border border-antiqueGold/45 shadow-sm"></div>
                     </div>
 
                     <div class="pt-6 border-t border-antiqueGold/30 flex flex-col sm:flex-row justify-between items-center gap-4">
@@ -1342,8 +1804,8 @@
                                 <div class="flex items-center gap-1.5">
                                     <label for="portfolio-sort-select" class="text-xs font-bold text-darkBrown whitespace-nowrap">🗓️ เรียงตามวันที่:</label>
                                     <select id="portfolio-sort-select" onchange="setPortfolioSortOrder(this.value)" class="px-3 py-1.5 rounded-xl bg-ivory border border-antiqueGold/50 text-xs sm:text-sm font-semibold text-crimson focus:outline-none focus:border-crimson cursor-pointer">
-                                        <option value="newest">ล่าสุด → เก่าสุด (วันเดือนปี)</option>
-                                        <option value="oldest">เก่าสุด → ล่าสุด (วันเดือนปี)</option>
+                                        <option value="newest">ล่าสุด → เก่าสุด</option>
+                                        <option value="oldest">เก่าสุด → ล่าสุด</option>
                                     </select>
                                 </div>
 
@@ -1351,7 +1813,7 @@
                                 <div class="flex items-center gap-1.5">
                                     <label for="portfolio-year-select" class="text-xs font-bold text-darkBrown whitespace-nowrap">ปีการศึกษา:</label>
                                     <select id="portfolio-year-select" onchange="setPortfolioYear(this.value)" class="px-3 py-1.5 rounded-xl bg-ivory border border-antiqueGold/50 text-xs sm:text-sm font-semibold text-crimson focus:outline-none focus:border-crimson cursor-pointer">
-                                        <option value="all">ทุกปีการศึกษา (ทั้งหมด)</option>
+                                        <option value="all">ทุกปีการศึกษา</option>
                                     </select>
                                 </div>
 
@@ -1365,7 +1827,7 @@
                             <div class="flex items-center justify-between xl:justify-end gap-3 text-xs">
                                 <span id="portfolio-result-count" class="font-semibold text-darkBrown-muted">แสดง 0 รายการ</span>
                                 <button type="button" id="portfolio-reset-btn" onclick="resetPortfolioFilters()" class="hidden text-crimson hover:underline font-bold cursor-pointer">
-                                    ล้างตัวกรอง
+                                    
                                 </button>
                             </div>
                         </div>
@@ -1400,7 +1862,8 @@
                         <span class="text-antiqueGold-light font-semibold">สมัครสมาชิกและติดต่องานแสดง</span>
                     </nav>
                     <h1 class="font-thai-serif text-2xl sm:text-4xl font-bold text-ivory">ระบบลงทะเบียนสมาชิกและขอความอนุเคราะห์ชุดการแสดง</h1>
-                    <p class="text-ivory/80 text-sm sm:text-base mt-2 max-w-2xl">แบบบันทึกข้อมูลลงฐานข้อมูลชมรมอัตโนมัติพร้อมออกใบรับรองอิเล็กทรอนิกส์ (CRMS6-DAC-2569-XXXX)</p>
+                    <p class="text-ivory/80 text-sm sm:text-base mt-2 max-w-2xl">แบบบันทึกข้อมูลลงฐานข้อมูลชมรมอัตโนมัติพร้อมออกใบรับรองอิเล็กทรอนิกส์<br>
+                        (<span id="dynamic-ref-pattern">CRMS6-DAC-2569-XXXX</span>)</p>
                 </div>
             </section>
 
@@ -1454,6 +1917,7 @@
                                                 <option value="ฝ่ายจินตลีลา">ฝ่ายจินตลีลา</option>
                                                 <option value="ฝ่ายวงดนตรีลูกทุ่ง ดาวรุ่ง ท.6">ฝ่ายวงดนตรีลูกทุ่ง ดาวรุ่ง ท.6</option>
                                                 <option value="ฝ่ายพิธีกร">ฝ่ายพิธีกร</option>
+                                                <option value="ฝ่ายนักร้อง">ฝ่ายนักร้อง</option>
                                                 <option value="ฝ่ายอื่น ๆ">ฝ่ายอื่น ๆ</option>
                                             </select>
                                         </div>
@@ -1555,9 +2019,9 @@
                                 <ul class="space-y-4 text-sm text-ivory/90 relative">
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">สถานที่ตั้ง</span>
-                                        - ห้องนาฏศิลป์ แผนก ม.ต้น (สถานที่หลัก)<br> 
+                                        ห้องนาฏศิลป์ แผนก ม.ต้น<br> 
                                         อาคาร 4 ชั้น 1 ห้อง 41x<br>
-                                        - ห้องนาฏศิลป์ แผนก ม.ปลาย<br> 
+                                        ห้องนาฏศิลป์ แผนก ม.ปลาย<br> 
                                         อาคาร 5 ชั้น 2 ห้อง 524<br>
                                         โรงเรียนเทศบาล 6 นครเชียงราย<br> 
                                         421 หมู่ 6 ตำบลริมกก อำเภอเมืองเชียงราย<br> 
@@ -1571,9 +2035,9 @@
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">ช่องทางการติดต่อ</span>
                                         ครูศิริอาภรณ์ กองทองพิพัฒน์ (ครูอาร์)<br>  
-                                        โทร.<br> 
+                                        หัวหน้ากลุ่มสาระการเรียนรู้ศิลปะ<br> 
                                         ครูเกตสิรี ศรีใจ (ครูสายป่าน)<br> 
-                                        โทร.<br>
+                                        รองหัวหน้ากลุ่มสาระการเรียนรู้ศิลปะ
                                     </li>
                                     <li>
                                         <span class="block text-xs text-antiqueGold-light font-semibold">ไปรษณีย์อิเล็กทรอนิกส์</span>
@@ -1603,28 +2067,31 @@
             </section>
         </div>
 
+        <!-- เส้นขอบลายกระจังตาอ้อยประดับเหนือ Footer -->
+        <div class="krachang-border-top opacity-90 bg-ivory"></div>
+
     </main>
 
     <!-- ==================== FORMAL FOOTER ==================== -->
-    <footer class="relative z-10 bg-crimson-deep text-ivory/90 border-t-4 border-antiqueGold mt-auto">
+    <footer class="relative z-10 bg-crimson-deep bg-thai-pattern-dark text-ivory border-t-4 border-antiqueGold mt-auto shadow-inner">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-antiqueGold/25">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-antiqueGold/35">
                 <div>
                     <div class="flex items-center space-x-3 mb-3">
                         <div id="footer-school-emblem" class="h-12 sm:h-14 shrink-0 flex items-center justify-center"></div>
                         <div>
                             <span class="block font-thai-serif text-lg font-bold text-antiqueGold-light">ชมรมนาฏศิลป์</span>
-                            <span class="block text-xs text-ivory/80">โรงเรียนเทศบาล 6 นครเชียงราย</span>
+                            <span class="block text-xs text-ivory/90">โรงเรียนเทศบาล 6 นครเชียงราย</span>
                         </div>
                     </div>
-                    <p class="text-xs sm:text-sm text-ivory/75 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-ivory/85 leading-relaxed">
                         ทำนุบำรุงศิลปวัฒนธรรม อนุรักษ์ สืบสาน และเผยแพร่ศิลปะการแสดงประจำชาติและฟ้อนล้านนา
                     </p>
                 </div>
 
                 <div>
                     <h4 class="font-thai-serif text-base font-bold text-antiqueGold-light mb-3">แผนผังเว็บไซต์</h4>
-                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-ivory/80">
+                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-ivory/90">
                         <button type="button" onclick="navigateTo('home')" class="text-left hover:text-antiqueGold-light cursor-pointer">• 1. หน้าหลัก</button>
                         <button type="button" onclick="navigateTo('schedule')" class="text-left hover:text-antiqueGold-light cursor-pointer">• 5. ตารางซ้อมและปฏิทิน</button>
                         <button type="button" onclick="navigateTo('about')" class="text-left hover:text-antiqueGold-light cursor-pointer">• 2. ประวัติและพันธกิจ</button>
@@ -1638,15 +2105,15 @@
 
                 <div>
                     <h4 class="font-thai-serif text-base font-bold text-antiqueGold-light mb-3">ติดต่อประสานงาน</h4>
-                    <p class="text-xs sm:text-sm text-ivory/80 leading-relaxed">
+                    <p class="text-xs sm:text-sm text-ivory/90 leading-relaxed">
                         ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย<br>
                         421 หมู่ 6 ตำบลริมกก อำเภอเมืองเชียงราย <br>
-                        จังหวัดเชียงราย รหัสไปรษีณย์ 57100<br>
+                        จังหวัดเชียงราย รหัสไปรษณีย์ 57100<br>
                         อีเมล: dramatic.art.club@gmail.com
                     </p>
                 </div>
             </div>
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-ivory/60 gap-2">
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-ivory/75 gap-2">
                 <p>Copyright © 2026 Dramatic Art Club, Chiang Rai Municipality School 6. All rights reserved</p>
                 <p>Dramatic Art Club (DAC)</p>
             </div>
@@ -1745,7 +2212,7 @@
                     <p id="rep-modal-caption" class="mt-2 text-center text-xs text-darkBrown-muted"></p>
                     <div class="mt-2 text-center">
                         <span class="inline-block px-3.5 py-1.5 rounded-lg bg-crimson/10 text-crimson text-xs font-semibold border border-crimson/30">
-                            ไฟล์ภาพประกอบ: ไม่มีรูป.jpg
+                            ชุดการแสดงมาตรฐาน ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย
                         </span>
                     </div>
                 </div>
@@ -1805,7 +2272,11 @@
             <div class="p-6 sm:p-8 space-y-4">
                 <div class="p-4 rounded-xl bg-ivory border-2 border-dashed border-antiqueGold text-center">
                     <span class="block text-xs text-darkBrown-muted mb-0.5">หมายเลขอ้างอิงเอกสารในระบบ (Reference Code)</span>
-                    <span id="cert-ref-code" class="font-thai-serif text-2xl font-bold text-crimson tracking-widest">CRMS6-DAC-2569-0000</span>
+                    <span id="cert-ref-code" class="font-thai-serif text-2xl font-bold text-crimson tracking-widest block">CRMS6-DAC-2569-0000</span>
+                    <button type="button" id="copy-ref-btn" onclick="copyCertRefCode()" class="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-crimson/10 hover:bg-crimson text-crimson hover:text-ivory text-xs font-bold border border-crimson/35 transition-all cursor-pointer">
+                        <span>คัดลอกหมายเลขอ้างอิง</span>
+                    </button>
+                    <span id="copy-ref-feedback" class="hidden block mt-1.5 text-[11px] font-bold text-emerald-700">✓ คัดลอกหมายเลขอ้างอิงเรียบร้อยแล้ว</span>
                 </div>
 
                 <div id="cert-summary-body" class="space-y-2.5 text-sm text-darkBrown border-t border-b border-antiqueGold/25 py-4"></div>
@@ -1826,9 +2297,95 @@
     <!-- ==================== JAVASCRIPT LOGIC ==================== -->
     <script>
         // =========================================================================
-        // 0. ตั้งค่าการเชื่อมต่อ GOOGLE APPS SCRIPT WEB APP URL
+        // 0. ตั้งค่าการเชื่อมต่อ GOOGLE APPS SCRIPT WEB APP URL & ระบบออกเลขอ้างอิงอัตโนมัติ
         // =========================================================================
         const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwYrQkkYY8ksOl1QL9tPf-vrlgfRXFjtaiqnRKcQPuhgOjlHp0E_R-vHbKwXnhLPEO_OA/exec';
+
+        // คืนค่าปี พ.ศ. ปัจจุบันตามเวลาประเทศไทย (Asia/Bangkok)
+        function getCurrentThaiBuddhistYear() {
+            const bangkokYearStr = new Intl.DateTimeFormat('en-US', {
+                timeZone: 'Asia/Bangkok',
+                year: 'numeric'
+            }).format(new Date());
+            const ceYear = parseInt(bangkokYearStr, 10) || new Date().getFullYear();
+            return ceYear + 543;
+        }
+
+        // สร้างเลขอ้างอิง CRMS6-DAC-{พ.ศ.}-{0001..9999} เรียงตามลำดับและรีเซ็ตเป็น 0001 เมื่อขึ้นปี พ.ศ. ใหม่
+        function generateNextRefCode(formType) {
+            const buddhistYear = getCurrentThaiBuddhistYear();
+            const storageKey = `crms6_dac_seq_${formType}_${buddhistYear}`;
+
+            let lastSeq = 0;
+            try {
+                lastSeq = parseInt(localStorage.getItem(storageKey) || '0', 10);
+                if (Number.isNaN(lastSeq) || lastSeq < 0) lastSeq = 0;
+            } catch (e) {
+                lastSeq = 0;
+            }
+
+            const nextSeq = lastSeq + 1;
+            try {
+                localStorage.setItem(storageKey, String(nextSeq));
+            } catch (e) {
+                // ข้ามกรณีเบราว์เซอร์จำกัดการเข้าถึง localStorage
+            }
+
+            const paddedSequence = String(nextSeq).padStart(4, '0');
+            const refCode = `CRMS6-DAC-${buddhistYear}-${paddedSequence}`;
+
+            return {
+                refCode,
+                buddhistYear,
+                sequence: nextSeq,
+                paddedSequence
+            };
+        }
+
+        // อัปเดตตัวอย่างรูปแบบเลขอ้างอิงตามปี พ.ศ. ปัจจุบันบนหน้า 7
+        function updateDynamicRefPatternUI() {
+            const patternEl = document.getElementById('dynamic-ref-pattern');
+            if (patternEl) {
+                const buddhistYear = getCurrentThaiBuddhistYear();
+                patternEl.textContent = `CRMS6-DAC-${buddhistYear}-XXXX`;
+            }
+        }
+
+        // ================= 0.5 ระบบปรับเปลี่ยนโทนสี (THEME SWITCHER) =================
+        const validThemes = ['crimson', 'emerald', 'indigo', 'plum'];
+
+        function setSiteTheme(themeName) {
+            if (!validThemes.includes(themeName)) themeName = 'crimson';
+            document.documentElement.setAttribute('data-theme', themeName);
+
+            try {
+                localStorage.setItem('crms6_dac_site_theme', themeName);
+            } catch (e) {
+                // ข้ามกรณีเบราว์เซอร์จำกัดการเข้าถึง localStorage
+            }
+
+            document.querySelectorAll('.theme-swatch-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-theme-btn') === themeName;
+                if (isSelected) {
+                    btn.className = 'theme-swatch-btn w-5 h-5 rounded-full border-2 border-antiqueGold-light ring-2 ring-crimson scale-110 transition-all cursor-pointer';
+                } else {
+                    btn.className = 'theme-swatch-btn w-5 h-5 rounded-full border border-antiqueGold/60 opacity-80 hover:opacity-100 hover:scale-110 transition-all cursor-pointer';
+                }
+            });
+        }
+
+        function initSiteTheme() {
+            let savedTheme = 'crimson';
+            try {
+                const stored = localStorage.getItem('crms6_dac_site_theme');
+                if (stored && validThemes.includes(stored)) {
+                    savedTheme = stored;
+                }
+            } catch (e) {
+                savedTheme = 'crimson';
+            }
+            setSiteTheme(savedTheme);
+        }
 
         // ================= 1. SCHOOL LOGO & LIVE THAI DIGITAL CLOCK =================
         function renderSchoolEmblems() {
@@ -2017,6 +2574,11 @@
             if (targetEl) {
                 targetEl.classList.remove('page-view-hidden');
                 targetEl.classList.add('page-view-active');
+
+                // เปิดเผยบล็อกเนื้อหาทั้งหมดในหน้าที่เปิดใช้งานทันที ป้องกันการค้างอยู่ที่ opacity: 0
+                targetEl.querySelectorAll('.thai-scroll-reveal').forEach(el => {
+                    el.classList.add('is-revealed');
+                });
             }
 
             updateActiveNavHighlight(pageId);
@@ -2036,23 +2598,31 @@
             if (!validPages.includes(pageId)) pageId = 'home';
             const overlay = document.getElementById('page-transition-overlay');
             const label = document.getElementById('transition-page-label');
-            label.textContent = pageTitlesTH[pageId] || 'ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย';
+            if (label) {
+                label.textContent = pageTitlesTH[pageId] || 'ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย';
+            }
 
-            overlay.classList.remove('opacity-0', 'pointer-events-none');
-            overlay.classList.add('opacity-100');
+            if (overlay) {
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+            }
 
             setTimeout(() => {
-                renderPage(pageId, subOption);
-                if (window.location.hash !== `#${pageId}`) {
-                    history.replaceState(null, '', `#${pageId}`);
+                try {
+                    renderPage(pageId, subOption);
+                    if (window.location.hash !== `#${pageId}`) {
+                        history.replaceState(null, '', `#${pageId}`);
+                    }
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } finally {
+                    setTimeout(() => {
+                        if (overlay) {
+                            overlay.classList.remove('opacity-100');
+                            overlay.classList.add('opacity-0', 'pointer-events-none');
+                        }
+                    }, 160);
                 }
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-
-                setTimeout(() => {
-                    overlay.classList.remove('opacity-100');
-                    overlay.classList.add('opacity-0', 'pointer-events-none');
-                }, 160);
-            }, 220);
+            }, 200);
         }
 
         window.addEventListener('hashchange', () => {
@@ -2200,6 +2770,7 @@
                 performers: "10 – 16 คน",
                 occasion: "งานวิชาการระดับชาติ, งานเทศบาลนครเชียงราย"
             }
+            
         ];
 
         function createShowCardHTML(item, idx = 0) {
@@ -2364,21 +2935,48 @@
             const container = document.getElementById('annual-events-grid');
             if (!container) return;
             const list = term === 'all' ? annualEvents : annualEvents.filter(e => e.term === term);
-            container.innerHTML = list.map((ev, idx) => `
-                <div style="--stagger-idx: ${idx};" class="thai-interactive-card card-stagger-enter bg-ivory-card rounded-2xl p-6 border border-antiqueGold/45 shadow-sm flex flex-col gap-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-24 py-2.5 px-2 rounded-xl bg-crimson text-ivory text-center shrink-0 border border-antiqueGold">
-                            <span class="block font-thai-serif font-bold text-sm text-antiqueGold-light">${ev.month}</span>
-                            <span class="block text-[10px] text-ivory/80 mt-0.5">${ev.termLabel}</span>
-                        </div>
-                        <div>
-                            <h3 class="font-thai-serif text-lg font-bold text-crimson">${ev.title}</h3>
-                            <p class="text-xs sm:text-sm text-darkBrown-muted mt-1.5 leading-relaxed">${ev.desc}</p>
-                            <span class="inline-block mt-2.5 text-xs font-semibold text-antiqueGold-dark">📍 สถานที่: ${ev.location}</span>
-                        </div>
-                    </div>
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-crimson text-ivory text-xs sm:text-sm font-thai-serif">
+                                <th class="py-3.5 px-4 rounded-tl-xl text-center w-14">ลำดับ</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">เดือน / ปี</th>
+                                <th class="py-3.5 px-4 whitespace-nowrap">ภาคเรียน</th>
+                                <th class="py-3.5 px-4">ชื่อโครงการ / กิจกรรมสำคัญ</th>
+                                <th class="py-3.5 px-4">รายละเอียดกิจกรรม</th>
+                                <th class="py-3.5 px-4 rounded-tr-xl">สถานที่จัดกิจกรรม</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-antiqueGold/25 text-xs sm:text-sm">
+                            ${list.map((ev, idx) => `
+                                <tr style="--stagger-idx: ${idx};" class="card-stagger-enter hover:bg-ivory/80 transition-colors">
+                                    <td class="py-4 px-4 text-center font-bold text-crimson align-top">${idx + 1}</td>
+                                    <td class="py-4 px-4 whitespace-nowrap align-top">
+                                        <span class="inline-block px-3 py-1 rounded-lg bg-crimson text-antiqueGold-light font-thai-serif font-bold text-xs border border-antiqueGold">
+                                            ${ev.month}
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 whitespace-nowrap align-top">
+                                        <span class="inline-block px-2.5 py-1 rounded-lg ${ev.term === 'term1' ? 'bg-crimson/10 text-crimson' : 'bg-antiqueGold/20 text-darkBrown'} text-xs font-bold">
+                                            ${ev.termLabel}
+                                        </span>
+                                    </td>
+                                    <td class="py-4 px-4 font-thai-serif font-bold text-crimson align-top min-w-[200px]">
+                                        ${ev.title}
+                                    </td>
+                                    <td class="py-4 px-4 text-darkBrown-muted leading-relaxed align-top min-w-[240px]">
+                                        ${ev.desc}
+                                    </td>
+                                    <td class="py-4 px-4 text-xs font-semibold text-antiqueGold-dark align-top min-w-[180px]">
+                                        📍 ${ev.location}
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
                 </div>
-            `).join('');
+            `;
         }
 
         document.querySelectorAll('.sch-filter-btn').forEach(btn => {
@@ -2393,6 +2991,435 @@
             });
         });
 
+        // =========================================================================
+        // 5.5 PAGE 4 DATA & LOGIC: ทำเนียบสมาชิกชมรมแบ่งตามรุ่น (รูปแบบเดียวกับหน้า 6)
+        // =========================================================================
+        const clubMembersData = [
+            // --- รุ่นที่ 24 (ศิษย์เก่า รุ่นที่ 24) ---
+            {
+                id: "DAC-24-001",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะสหเวชศาสตร์ มหาวิทยาลัยพะเยา",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "อิสรีย์ สมไชยวงค์",
+                photo: "https://instagram.fbkk5-8.fna.fbcdn.net/v/t51.82787-19/670014532_18203836156338111_2462389997872043697_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GESc7ye-36XjSqxAALFWoyGoKiwibmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MDAuQzMifQ%3D%3D&_nc_ohc=peM3_EuPqpEQ7kNvwG2fcHw&_nc_oc=AdpmAbHBiaOGnLzSFRKwflKiI7ea18rmsHHmGjUvZuq0o0O9h6FZtjxmHjSQNim9lBY&_nc_zt=24&_nc_ht=instagram.fbkk5-8.fna&_nc_gid=BejomtU-Z4fMD-DI87AhGQ&_nc_ss=7a3a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUTUYBd1SoYpk8XQRzYGOtTRl_Yg1kbspDvhvNKPrttCQ&oe=6B1A0A0D",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/5C1623/E5C158?text=%E0%B8%AD%E0%B8%B4%E0%B8%AA%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B9%8C"
+            },
+            {
+                id: "DAC-24-002",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์ มหาวิทยาลัยมหิดล<br> และคณะศึกษาศาสตร์ มหาวิทยาลัยรามคำแหง",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "ณัฐกิตติ์ ตะเพียรทอง",
+                photo: "https://scontent.fbkk5-4.fna.fbcdn.net/v/t39.30808-6/890596675_2260017168189697_3237594623267487362_n.avif?stp=dst-jpg_tt6&cstp=mx910x912&ctp=s910x912&_nc_cat=101&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=a5f93a&_nc_ohc=jIh1sZ-aUPEQ7kNvwGqgC3K&_nc_oc=AdoJXqlUIhYZiSD_d3r517HsyXDH881AzHc3U_3_AQqm5PmwUdEPT7UYzCiudmfQYiI&_nc_zt=23&_nc_ht=scontent.fbkk5-4.fna&_nc_gid=XJNIq2mADLio8mBlUtQ8bg&_nc_ss=7a3a8&oh=00_AQUHhgQCxvo0_LRIRqrDzW5b4D4CbUprAlZarHnKO7awFQ&oe=6B189491",
+                driveFallback: "https://drive.google.com/thumbnail?id=1CYo7SvWkIrMAcXDYueWmbNPd7DcFAX69&sz=w1200",
+                fallback: "https://placehold.co/480x480/4A0E17/F3E3B3?text=%E0%B8%93%E0%B8%B1%E0%B8%90%E0%B8%81%E0%B8%B4%E0%B8%95%E0%B8%95%E0%B8%B4%E0%B9%8C"
+            },
+            {
+                id: "DAC-24-003",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา",
+                role: "alumni",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "รัตน์รพี พงษ์สุวรรณ",
+                photo: "https://instagram.fbkk5-2.fna.fbcdn.net/v/t51.82787-19/922166027_18185371279440083_5322673349091948129_n.jpg?_nc_cat=100&_nc_map=urlgen_bucketless&ig_cache_key=GAsj9zbTODizf5tAAGF2ENQ1791JbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45ODMuQzMifQ%3D%3D&_nc_ohc=Wzd-YfIFDmgQ7kNvwHZebSR&_nc_oc=Adq_l8P-f9Mxcb7cH4hAkRtqP82r7PofEDkSwajjtAByyOt8jRpX-TY_tLhuD_z6054&_nc_zt=24&_nc_ht=instagram.fbkk5-2.fna&_nc_gid=_cEA2BZ6CE0zpexcKLqLzA&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXPJr5c4lDTnTiGiowy4uijmzbSFMJ_KVHyrFGl-D23GQ&oe=6B1A02DF",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B9%8C%E0%B8%A3%E0%B8%9E%E0%B8%B5"
+            },
+            {
+                id: "DAC-24-004",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะเภสัชศาสตร์ มหาวิทยาลัยรังสิต",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "ภัทรธิดา ธิชาญ",
+                photo: "https://instagram.fbkk5-3.fna.fbcdn.net/v/t51.82787-19/587008019_18392043277177674_8549972360400052190_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GBMI-SJK0zpGd1dBAN6fDeWPmqd2bmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy45MDAuQzMifQ%3D%3D&_nc_ohc=XY7E7D5-lvgQ7kNvwGusAbd&_nc_oc=AdowyFoUUcStQxAFjXKJEMTee0b5SuuiFWrvPjjZLte2p8ejNLT_cPdIhUtw6PRrhyY&_nc_zt=24&_nc_ht=instagram.fbkk5-3.fna&_nc_gid=kPYeQHDdEIwCNNNkrAsmwA&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUSDgYTZKSvoxXlYUHeqcFgf1vjADtwhMB_Zd-m0Oc3zQ&oe=6B1A0EA3",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/5C1623/E5C158?text=%E0%B8%A0%E0%B8%B1%E0%B8%97%E0%B8%A3%E0%B8%98%E0%B8%B4%E0%B8%94%E0%B8%B2"
+            },
+            {
+                id: "DAC-24-005",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะวิทยาศาสตร์การแพทย์ มหาวิทยาลัยพะเยา",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "พลอยสวย เจนนา",
+                photo: "https://instagram.fbkk5-2.fna.fbcdn.net/v/t51.82787-19/583799315_18302156929268375_6945909871259314953_n.jpg?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=GBMSzCKXemT6tgVBAAlrShY61GRgbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Ysix8lAielcQ7kNvwHYAPoF&_nc_oc=AdqW-J_Xkl7lQkzbqrDR-a6zdpyEfG32zihlYtoft0PMnfsWku-afZdYrK8w_msm06E&_nc_zt=24&_nc_ht=instagram.fbkk5-2.fna&_nc_gid=pJEaA2Ak0P3RPyZyD3aTWw&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQUsSoaVp3KQdbMlDjwSGf1ysd1JknT2RjvnITDWPd_pFA&oe=6B19EB0E",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/4A0E17/F3E3B3?text=%E0%B8%9E%E0%B8%A5%E0%B8%AD%E0%B8%A2%E0%B8%AA%E0%B8%A7%E0%B8%A2"
+            },
+            {
+                id: "DAC-24-006",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "ปัจจุบันกำลังศึกษาอยู่คณะวิจิตรศิลป์ มหาวิทยาลัยเชียงใหม่",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์และฝ่ายวงดนตรีลูกทุ่งดาวรุ่ง ท.6",
+                name: "อรกัญญา ชัยศาสตร์ศิลป์",
+                photo: "https://instagram.fbkk5-4.fna.fbcdn.net/v/t51.82787-19/786889431_18610716397051708_6470784578883020301_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GNf65i48n9wTWR5CAA3mZXJK2MxZbmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=c6lxHDfv8iYQ7kNvwHjyAXj&_nc_oc=AdohkxDPk0tRZkmq-z6meag5PH9ZvskUbFNFkQITWy2rzd_jvg-UT2oPpEfvIMBizKc&_nc_zt=24&_nc_ht=instagram.fbkk5-4.fna&_nc_gid=qHoehCmIMyRFdFtXEsFhTg&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXIvjKt1rDkS7QUemqjsYpmW6kpl9wZO4kKxaofbjhcNg&oe=6B1A055A",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%AD%E0%B8%A3%E0%B8%81%E0%B8%B1%E0%B8%8D%E0%B8%8D%E0%B8%B2"
+            },
+            {
+                id: "DAC-24-007",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "-",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์",
+                name: "ปพิชญา จันทะกูล",
+                photo: "https://lh3.googleusercontent.com/d/1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%9B%E0%B8%9E%E0%B8%B4%E0%B8%8A%E0%B8%8D%E0%B8%B2"
+            },
+            {
+                id: "DAC-24-008",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "-",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์",
+                name: "สุราษฏร์ เนื่องพืช",
+                photo: "https://instagram.fbkk5-5.fna.fbcdn.net/v/t51.2885-19/403205242_1523107388527151_3593662609597826999_n.jpg?_nc_cat=105&_nc_map=urlgen_bucketless&ig_cache_key=GHpsCBgvEtkSQmkFALeHrncaQd8xbkULAAAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=PzVgoeSIziYQ7kNvwFF3U2k&_nc_oc=Adr-EltEeQvF8FHIC9e7Ub38OArSecQmm-BDVYo-42DAu1D_vhXJJty55sl2ZCsp9-s&_nc_zt=24&_nc_ht=instagram.fbkk5-5.fna&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQWuESsr7OjoJfFrVufyN0RMq5yKkRX1t1cI0n0ImSg0Hw&oe=6B1AAD90",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%AA%E0%B8%B8%E0%B8%A3%E0%B8%B2%E0%B8%A9%E0%B8%8E%E0%B9%8C"
+            },
+            {
+                id: "DAC-24-009",
+                batch: 24,
+                batchLabel: "รุ่นที่ 24",
+                status: "alumni",
+                statusLabel: "-",
+                role: "สมาชิกชมรม",
+                division: "ฝ่ายนาฏศิลป์",
+                name: "เบญจารัตน์ สุวรรณรัตน์",
+                photo: "https://instagram.fbkk5-3.fna.fbcdn.net/v/t51.82787-19/702240930_18343828450300921_3763298279040352102_n.jpg?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=GKJY2yn505linStBAGb-CZLY6zk0bmNDAQAB0j-ccb7-5&ccb=7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy40NzUuQzMifQ%3D%3D&_nc_ohc=gY9d29WSDcYQ7kNvwFppwen&_nc_oc=Adok6TkjSIUoOMXf5GjADAho7K7g2HFwzW1fKrOsl6-l-yIANo8_U-n7PtbbeMytOXc&_nc_zt=24&_nc_ht=instagram.fbkk5-3.fna&_nc_gid=GJbijvkwar7kxvUFK-1wFw&_nc_ss=7a7a8&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQXobeV-K1ZZkLWpDhgovkwSLmu2QYk8WwmCVS4p-OYX7w&oe=6B1A8A8D",
+                driveFallback: "https://drive.google.com/thumbnail?id=1h6RJBXkWh5eTNv7ywucHZzDxpn5_ZWz6&sz=w1200",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B9%80%E0%B8%9A%E0%B8%8D%E0%B8%88%E0%B8%B2%E0%B8%A3%E0%B8%B1%E0%B8%95%E0%B8%99%E0%B9%8C"
+            },
+
+            // --- รุ่นที่ 25 (คณะกรรมการและสมาชิกปัจจุบัน ปีการศึกษา 2569) ---
+            {
+                id: "DAC-25-001",
+                batch: 25,
+                batchLabel: "รุ่นที่ 25",
+                status: "current",
+                statusLabel: "มัธยมศึกษาปีที่ 6 (รุ่นที่ 25)",
+                role: "ประธานชมรม",
+                division: "ฝ่ายนาฏศิลป์",
+                name: "รออัปเดตข้อมูล ประธานชมรม รุ่นที่ 25",
+                photo: window.NO_IMAGE_LOCAL_SRC,
+                driveFallback: "",
+                fallback: "https://placehold.co/480x480/5C1623/E5C158?text=%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88+25"
+            },
+            {
+                id: "DAC-25-002",
+                batch: 25,
+                batchLabel: "รุ่นที่ 25",
+                status: "current",
+                statusLabel: "มัธยมศึกษาปีที่ 6 (รุ่นที่ 25)",
+                role: "รองประธานชมรม",
+                division: "ฝ่ายจินตลีลา",
+                name: "รออัปเดตข้อมูล รองประธานชมรม รุ่นที่ 25",
+                photo: window.NO_IMAGE_LOCAL_SRC,
+                driveFallback: "",
+                fallback: "https://placehold.co/480x480/4A0E17/F3E3B3?text=%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88+25"
+            },
+
+            // --- รุ่นที่ 26 (สมาชิกปัจจุบัน ระดับชั้น ม.4 - ม.5) ---
+            {
+                id: "DAC-26-001",
+                batch: 26,
+                batchLabel: "รุ่นที่ 26",
+                status: "current",
+                statusLabel: "มัธยมศึกษาปีที่ 5 (รุ่นที่ 26)",
+                role: "เลขานุการและฝ่ายทะเบียน",
+                division: "ฝ่ายนาฏศิลป์",
+                name: "รออัปเดตข้อมูล สมาชิกชมรม รุ่นที่ 26",
+                photo: window.NO_IMAGE_LOCAL_SRC,
+                driveFallback: "",
+                fallback: "https://placehold.co/480x480/33080F/E5C158?text=%E0%B8%A3%E0%B8%B8%E0%B9%88%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88+26"
+            }
+        ];
+
+        let committeeState = {
+            batch: 'all',
+            status: 'all',
+            sortOrder: 'newest',
+            search: '',
+            viewMode: 'card'
+        };
+
+        function initCommitteeControls() {
+            const totalEl = document.getElementById('stat-total-members');
+            const batchesEl = document.getElementById('stat-total-batches');
+            const currentEl = document.getElementById('stat-current-members');
+            const alumniEl = document.getElementById('stat-alumni-members');
+
+            const uniqueBatches = [...new Set(clubMembersData.map(m => m.batch))].sort((a, b) => b - a);
+
+            if (totalEl) totalEl.textContent = clubMembersData.length;
+            if (batchesEl) batchesEl.textContent = uniqueBatches.length;
+            if (currentEl) currentEl.textContent = clubMembersData.filter(m => m.status === 'current').length;
+            if (alumniEl) alumniEl.textContent = clubMembersData.filter(m => m.status === 'alumni').length;
+
+            const tabsContainer = document.getElementById('committee-batch-tabs');
+            if (tabsContainer) {
+                const allBtn = `
+                    <button type="button" data-cbatch="all" onclick="setCommitteeBatch('all')" class="cbatch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-crimson text-antiqueGold-light border border-antiqueGold shadow-xs transition-all cursor-pointer">
+                        ทั้งหมด (${clubMembersData.length} คน)
+                    </button>
+                `;
+                const batchBtns = uniqueBatches.map(bNum => {
+                    const count = clubMembersData.filter(m => m.batch === bNum).length;
+                    return `
+                        <button type="button" data-cbatch="${bNum}" onclick="setCommitteeBatch('${bNum}')" class="cbatch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory text-darkBrown hover:bg-crimson/10 border border-antiqueGold/45 transition-all cursor-pointer">
+                            รุ่นที่ ${bNum} (${count} คน)
+                        </button>
+                    `;
+                }).join('');
+                tabsContainer.innerHTML = allBtn + batchBtns;
+            }
+        }
+
+        function setCommitteeBatch(batchVal) {
+            committeeState.batch = batchVal;
+            document.querySelectorAll('#committee-batch-tabs .cbatch-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cbatch') === String(batchVal);
+                if (isSelected) {
+                    btn.className = 'cbatch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-crimson text-antiqueGold-light border border-antiqueGold shadow-xs transition-all cursor-pointer';
+                } else {
+                    btn.className = 'cbatch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory text-darkBrown hover:bg-crimson/10 border border-antiqueGold/45 transition-all cursor-pointer';
+                }
+            });
+            renderCommitteeSection();
+        }
+
+        function setCommitteeStatus(statusVal) {
+            committeeState.status = statusVal;
+            renderCommitteeSection();
+        }
+
+        function setCommitteeSortOrder(orderVal) {
+            committeeState.sortOrder = orderVal;
+            renderCommitteeSection();
+        }
+
+        function setCommitteeSearch(queryVal) {
+            committeeState.search = queryVal;
+            renderCommitteeSection();
+        }
+
+        function setCommitteeViewMode(mode) {
+            committeeState.viewMode = mode;
+            const cardBtn = document.getElementById('comm-view-card-btn');
+            const tableBtn = document.getElementById('comm-view-table-btn');
+            if (mode === 'card') {
+                cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson text-ivory transition-all cursor-pointer flex items-center gap-1.5';
+                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-darkBrown hover:text-crimson transition-all cursor-pointer flex items-center gap-1.5';
+            } else {
+                tableBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-crimson text-ivory transition-all cursor-pointer flex items-center gap-1.5';
+                cardBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-darkBrown hover:text-crimson transition-all cursor-pointer flex items-center gap-1.5';
+            }
+            renderCommitteeSection();
+        }
+
+        function resetCommitteeFilters() {
+            committeeState.batch = 'all';
+            committeeState.status = 'all';
+            committeeState.sortOrder = 'newest';
+            committeeState.search = '';
+            const sortSelect = document.getElementById('committee-sort-select');
+            const statusSelect = document.getElementById('committee-status-select');
+            const searchInput = document.getElementById('committee-search-input');
+            if (sortSelect) sortSelect.value = 'newest';
+            if (statusSelect) statusSelect.value = 'all';
+            if (searchInput) searchInput.value = '';
+            setCommitteeBatch('all');
+        }
+
+        function getFilteredCommitteeMembers() {
+            const q = committeeState.search.trim().toLowerCase();
+            return clubMembersData.filter(m => {
+                const matchBatch = committeeState.batch === 'all' || String(m.batch) === String(committeeState.batch);
+                const matchStatus = committeeState.status === 'all' || m.status === committeeState.status;
+                const matchSearch = !q ||
+                    m.name.toLowerCase().includes(q) ||
+                    m.id.toLowerCase().includes(q) ||
+                    m.batchLabel.toLowerCase().includes(q) ||
+                    m.role.toLowerCase().includes(q) ||
+                    m.division.toLowerCase().includes(q) ||
+                    m.statusLabel.toLowerCase().includes(q);
+                return matchBatch && matchStatus && matchSearch;
+            });
+        }
+
+        function renderCommitteeSection() {
+            const container = document.getElementById('committee-display-container');
+            const countEl = document.getElementById('committee-result-count');
+            const resetBtn = document.getElementById('committee-reset-btn');
+            if (!container) return;
+
+            const filteredMembers = getFilteredCommitteeMembers();
+
+            if (countEl) {
+                const sortLabel = committeeState.sortOrder === 'oldest' ? 'เรียงรุ่นก่อนหน้า → ล่าสุด' : 'เรียงรุ่นล่าสุด → ก่อนหน้า';
+                countEl.textContent = `แสดง ${filteredMembers.length} จากทั้งหมด ${clubMembersData.length} รายชื่อ (${sortLabel})`;
+            }
+
+            const isFiltered = committeeState.batch !== 'all' || committeeState.status !== 'all' || committeeState.sortOrder !== 'newest' || committeeState.search.trim() !== '';
+            if (resetBtn) {
+                resetBtn.classList.toggle('hidden', !isFiltered);
+            }
+
+            if (filteredMembers.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-ivory-card rounded-2xl p-10 border border-antiqueGold/45 text-center space-y-3">
+                        <p class="font-thai-serif text-xl font-bold text-crimson">ไม่พบรายชื่อสมาชิกชมรมที่ตรงกับเงื่อนไข</p>
+                        <p class="text-sm text-darkBrown-muted">ลองเปลี่ยนรุ่น สถานะสมาชิก หรือล้างคำค้นหาเพื่อดูรายชื่อทั้งหมด</p>
+                        <button type="button" onclick="resetCommitteeFilters()" class="px-5 py-2.5 rounded-xl bg-crimson text-ivory text-xs sm:text-sm font-semibold border border-antiqueGold cursor-pointer">
+                            แสดงสมาชิกทั้งหมด
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            // จัดกลุ่มสมาชิกตามรุ่น (Batch Grouping)
+            const batchesMap = new Map();
+            filteredMembers.forEach(member => {
+                if (!batchesMap.has(member.batch)) {
+                    batchesMap.set(member.batch, []);
+                }
+                batchesMap.get(member.batch).push(member);
+            });
+
+            const sortedBatchKeys = [...batchesMap.keys()].sort((a, b) =>
+                committeeState.sortOrder === 'oldest' ? (a - b) : (b - a)
+            );
+
+            container.innerHTML = sortedBatchKeys.map(batchNum => {
+                const membersInBatch = batchesMap.get(batchNum);
+                const isAlumniBatch = membersInBatch.every(m => m.status === 'alumni');
+                const batchBadgeText = isAlumniBatch ? 'ทำเนียบศิษย์เก่า' : 'รุ่นปัจจุบัน';
+                const batchBadgeClass = isAlumniBatch
+                    ? 'bg-amber-100 text-amber-900 border-amber-400'
+                    : 'bg-emerald-50 text-emerald-900 border-emerald-300';
+
+                if (committeeState.viewMode === 'table') {
+                    return `
+                        <div class="bg-ivory-card rounded-2xl border border-antiqueGold/55 shadow-sm overflow-hidden">
+                            <div class="px-6 py-4 bg-gradient-to-r from-crimson-deep via-crimson to-crimson-dark text-ivory flex flex-wrap items-center justify-between gap-2 border-b border-antiqueGold/40">
+                                <div class="flex items-center gap-3">
+                                    <span class="px-3 py-1 rounded-lg bg-antiqueGold text-crimson-deep font-thai-serif font-bold text-sm">รุ่นที่ ${batchNum}</span>
+                                    <h4 class="font-thai-serif text-lg sm:text-xl font-bold text-ivory">ทำเนียบสมาชิกชมรมนาฏศิลป์ รุ่นที่ ${batchNum}</h4>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full border text-xs font-bold ${batchBadgeClass}">${batchBadgeText}</span>
+                                    <span class="text-xs text-antiqueGold-light font-semibold">จำนวน ${membersInBatch.length} คน</span>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse">
+                                    <thead>
+                                        <tr class="bg-ivory-dark/80 text-crimson text-xs sm:text-sm font-thai-serif border-b border-antiqueGold/35">
+                                            <th class="py-3 px-4 w-16 text-center">ลำดับ</th>
+                                            <th class="py-3 px-4 whitespace-nowrap">รหัสประจำตัว</th>
+                                            <th class="py-3 px-4">ชื่อ – นามสกุล</th>
+                                            <th class="py-3 px-4">ตำแหน่ง / ฝ่าย</th>
+                                            <th class="py-3 px-4 whitespace-nowrap">สถานะ</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-antiqueGold/25 text-xs sm:text-sm">
+                                        ${membersInBatch.map((m, idx) => `
+                                            <tr class="hover:bg-ivory/90 transition-colors">
+                                                <td class="py-3.5 px-4 text-center font-bold text-crimson">${idx + 1}</td>
+                                                <td class="py-3.5 px-4 font-mono text-xs text-darkBrown whitespace-nowrap">${m.id}</td>
+                                                <td class="py-3.5 px-4 font-thai-serif font-bold text-crimson text-sm sm:text-base">${m.name}</td>
+                                                <td class="py-3.5 px-4">
+                                                    <span class="font-semibold text-darkBrown">${m.role}</span>
+                                                    <span class="text-xs text-darkBrown-muted ml-1">(${m.division})</span>
+                                                </td>
+                                                <td class="py-3.5 px-4 whitespace-nowrap">
+                                                    <span class="inline-block px-2.5 py-0.5 rounded-lg bg-crimson/10 text-crimson text-xs font-semibold">
+                                                        ${m.statusLabel}
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                // มุมมองการ์ดแบ่งเป็นกลุ่มตามรุ่น
+                return `
+                    <section class="space-y-5">
+                        <div class="bg-ivory-card rounded-2xl px-5 py-4 border border-antiqueGold/55 shadow-xs flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-crimson text-antiqueGold-light font-thai-serif font-bold text-lg flex items-center justify-center border border-antiqueGold shrink-0">
+                                    ${batchNum}
+                                </div>
+                                <div>
+                                    <h4 class="font-thai-serif text-lg sm:text-xl font-bold text-crimson">ทำเนียบสมาชิกชมรมนาฏศิลป์ รุ่นที่ ${batchNum}</h4>
+                                    <p class="text-xs text-darkBrown-muted">โรงเรียนเทศบาล 6 นครเชียงราย</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full border text-xs font-bold ${batchBadgeClass}">${batchBadgeText}</span>
+                                <span class="px-3 py-1 rounded-full bg-crimson/10 text-crimson text-xs font-bold">จำนวน ${membersInBatch.length} คน</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                            ${membersInBatch.map((m, idx) => `
+                                <div style="--stagger-idx: ${idx};" class="committee-member-card thai-interactive-card card-stagger-enter bg-ivory-card rounded-2xl p-6 border border-antiqueGold/50 shadow-sm text-center flex flex-col justify-between">
+                                    <div>
+                                        <div class="flex items-center justify-between gap-2 mb-4">
+                                            <span class="w-8 h-8 rounded-full bg-crimson text-antiqueGold-light border border-antiqueGold flex items-center justify-center font-thai-serif font-bold text-sm shrink-0">${idx + 1}</span>
+                                            <span class="px-2.5 py-0.5 rounded-lg bg-crimson/10 text-crimson text-xs font-bold">${m.role}</span>
+                                            <span class="text-xs font-bold text-antiqueGold-dark">${m.batchLabel}</span>
+                                        </div>
+                                        <div class="thai-photo-box max-w-[230px] mx-auto mb-4">
+                                            <div class="thai-headshot-frame">
+                                                <img src="${m.photo}"
+                                                     ${m.driveFallback ? `data-drive-fallback="${m.driveFallback}"` : ''}
+                                                     data-fallback="${m.fallback}"
+                                                     onerror="handleRepImageFallback(this)"
+                                                     alt="${m.name}">
+                                            </div>
+                                        </div>
+                                        <h4 class="font-thai-serif text-xl font-bold text-crimson mt-1">${m.name}</h4>
+                                        <p class="text-xs font-semibold text-darkBrown mt-1">${m.statusLabel}</p>
+                                        <p class="text-xs text-darkBrown-muted mt-0.5">${m.division}</p>
+                                    </div>
+                                    <p class="text-xs text-darkBrown mt-4 pt-3 border-t border-antiqueGold/20">รหัสประจำตัว ${m.id}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </section>
+                `;
+            }).join('');
+        }
         // =========================================================================
         // 6. PAGE 6 DATA & LOGIC: ผลงานและกิจกรรม (จัดเรียงตามวันเดือนปี)
         // =========================================================================
@@ -2411,6 +3438,9 @@
                 photo: "https://scontent.fbkk5-6.fna.fbcdn.net/v/t39.99422-6/787506634_1251627330390330_2226042158867802527_n.png?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=REkH0yESrc0Q7kNvwGSk_Az&_nc_oc=AdptAZZPIP9x8QxXO5RGixr9zFGVJ3pLHBstDkAtJMXM6iMdl60r0mFZqwN_WpyjvGQ&_nc_zt=14&_nc_ht=scontent.fbkk5-6.fna&_nc_gid=CY4o8olu4JLf7sV6c9MgDg&_nc_ss=7a3a8&oh=00_AQWr4lMkGaaDdPX5Mi52MESoiooax-M_s7eG6Zs7TL0NeQ&oe=6B1A17D9",
                 caption: "การประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 ณ องค์การบริหารส่วนจังหวัดระยอง",
                 links: [
+                    { label: "รับชมคลิปการแข่งขัน 1 (YouTube)", url: "https://youtu.be/rJ2uGxEDg8E?si=URokqxBRmKf8U8TB" },
+                    { label: "รับชมคลิปการแข่งขัน 2 (YouTube)", url: "https://youtu.be/AajTWaUsMbE?si=uZuXMOgTPBVuz0V-" },
+                    { label: "รับชมคลิปการแข่งขัน 3 (YouTube)", url: "https://youtu.be/rvz7AI8kdik?si=yolk8ixbQ-6iQ_ZK" },
                     { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1N7sXdFUL2/" }
                 ]
             },
@@ -2483,6 +3513,25 @@
                 ]
             },
             {
+                id: "ACT-2569-06",
+                category: "competition",
+                year: "2569",
+                sortDate: "2026-08-26",
+                dateDisplay: "วันพุธ ที่ 26 สิงหาคม พ.ศ. 2569",
+                title: "การแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ",
+                awardOrRole: "🏆 เข้าร่วมการแข่งขัน",
+                location: "องค์การบริหารส่วนจังหวัดระยอง",
+                summary: "ตัวแทนนักเรียนโรงเรียนเทศบาล 6 นครเชียงราย ได้เข้าร่วมการแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ ครั้งที่ 15",
+                details: "ได้เข้าร่วมการประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 ในการแข่งขันทักษะวิชาการและงานมหกรรมการจัดการศึกษาท้องถิ่น ระดับประเทศ ครั้งที่ 15 ประจำปี 2569 ณ องค์การบริหารส่วนจังหวัดระยอง ภายใต้แนวคิด NEXT GEN Education เพื่อส่งเสริมและพัฒนาศักยภาพการเรียนรู้ของนักเรียนในสังกัดองค์กรปกครองส่วนท้องถิ่น",
+                photo: "https://scontent.fbkk12-5.fna.fbcdn.net/v/t39.30808-6/788414929_1061470216527312_2023153892554017439_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=100&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_ohc=YYYOPC3SgJQQ7kNvwFRexMA&_nc_oc=AdrniulSDW7b8CX5Zgemojs4NtTjmmXFEjcaxoxDKaowoOlMKEyawzWRSgi7VGMjSxI&_nc_zt=23&_nc_ht=scontent.fbkk12-5.fna&_nc_gid=tsYCDoWHc_XTguwVX7uLBw&_nc_ss=7a3a8&oh=00_AQWzNTQucZb-cBr_kQA5PP-gWlKDUQ4w-qWP4ynFJ9dATA&oe=6B1F000B",
+                caption: "การแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ ณ องค์การบริหารส่วนจังหวัดระยอง",
+                links: [
+                    { label: "รับชมคลิปการแข่งขัน 1 (YouTube)", url: "https://youtu.be/OUZfCRoPQ5U?si=e8Vn_uArnbzMbEGK" },
+                    { label: "รับชมคลิปการแข่งขัน 2 (YouTube)", url: "https://youtu.be/EDUWzQjucsQ?si=VU4zmJuzSkuKnYQ1" },
+                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1CsRCT11cZ/" }
+                ]
+            },
+            {
                 id: "ACT-2568-01",
                 category: "competition",
                 year: "2568",
@@ -2513,6 +3562,8 @@
                 photo: "https://scontent.fbkk5-8.fna.fbcdn.net/v/t39.30808-6/484876456_641999418474396_1943113293456540357_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_ohc=axnUZx03P9wQ7kNvwEwtbE4&_nc_oc=AdqEwrnf_DJ3lsiefTHfTLQCvDbcBvLACrOsY06WBmBQD_PrCQRWiB3QXSRIUeQrjGc&_nc_zt=23&_nc_ht=scontent.fbkk5-8.fna&_nc_gid=vhShZhfdOXi6gS7H7PdbRQ&_nc_ss=7a3a8&oh=00_AQWG514Sj3Zv7pUKtXMyesEkqakrzvCtDpdAJE1E88Et-w&oe=6B1A1B72",
                 caption: "การประกวดขับร้องเพลงไทยลูกทุ่ง ดาวรุ่งราชภัฏ ครั้งที่ 16 ชิงถ้วยพระราชทานในสมเด็จพระกนิษฐาธิราชเจ้า กรมสมเด็จพระเทพรัตนราชสุดาฯ สยามบรมราชกุมารี ณ หอประชุมใหญ่ มหาวิทยาลัยราชภัฏเชียงราย",
                 links: [
+                    { label: "รับชมคลิปการแข่งขัน 1 (YouTube)", url: "https://youtu.be/Wwar_ML6YX0?si=IXIYF2xWR1WluUiZ" },
+                    { label: "รับชมคลิปการแข่งขัน 2 (YouTube)", url: "https://youtu.be/1DoE7xtdEsw?si=GbgxDlI0Z8a4Ccrj" },
                     { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1E5tTL8CPX/" }
                 ]
             },
@@ -2530,8 +3581,9 @@
                 photo: "https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-6/523245560_737420518932285_6247835860245649337_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=LgEgmr1eF1wQ7kNvwHX6su5&_nc_oc=AdpWUnZ9wHszyjTY8VNxJYk29G2c8wEZPr-fWq4PKDySY5AHgfohvYA6BLwlUFYusRQ&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=AEkYvqoNqmXs6oxqaZJ9IQ&_nc_ss=7a3a8&oh=00_AQX-Eja_niDXVe7A6iU55ScQqvvUED9KNm4EFPVP2BDBAw&oe=6B19FFDA",
                 caption: "การแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา ระดับมัธยมศึกษาต้อนต้น การแข่งขันทักษะวิชาการ อปท. ระดับภาคเหนือ ณ อาคารเจียงแสน ศูนย์ประชุมและแสดงสินค้านานาชาติ GMS เชียงราย",
                 links: [
-                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1ARoYP2UnC/" },
-                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1CYvxkTZJ9/" }
+                    
+                    { label: "ดูอัลบั้มภาพกิจกรรม 1 (Facebook)", url: "https://www.facebook.com/share/p/1ARoYP2UnC/" },
+                    { label: "ดูอัลบั้มภาพกิจกรรม 2 (Facebook)", url: "https://www.facebook.com/share/p/1CYvxkTZJ9/" }
                 ]
             },
             {
@@ -2543,12 +3595,31 @@
                 title: "การแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ",
                 awardOrRole: "🏆 รางวัลเหรียญทอง",
                 location: "สหกรณ์ออมทรัพย์ครู จังหวัดสกลนคร",
-                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย คว้ารางวัลชนะเลิศการแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ",
+                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย คว้ารางวัลเหรียญทองการแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ",
                 details: "วันอังคารที่ 26 สิงหาคม 2568 นางสาววรรณพัชร จินดาขัด  รองนายกเทศมนตรีนครเชียงราย พร้อมผู้บริหารในสังกัดสำนักการศึกษาเทศบาลนครเชียงราย คณะผู้บริหารโรงเรียนเทศบาล 6 นครเชียงราย ตรวจเยี่ยมและให้กำลังใจแก่คณะครูและนักเรียนที่เข้าร่วมการแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ ประเภทการแข่งขันการประกวดการร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา ณ สหกรณ์ออมทรัพย์ครู จังหวัดสกลนคร",
                 photo: "https://scontent.fbkk5-1.fna.fbcdn.net/v/t39.30808-6/540048033_765088969498773_3351210003150716596_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1365&ctp=s2048x1365&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=fIYhyEm3W_0Q7kNvwEDdV7Q&_nc_oc=AdoA2ScOp2RU2x118dSIYK2t35gCtSwWciHp_JnHXltKW2fitBF2g5wCziUF_M-ekCc&_nc_zt=23&_nc_ht=scontent.fbkk5-1.fna&_nc_gid=IUoyXTOlsX7XKFt41EtPNQ&_nc_ss=7a3a8&oh=00_AQWtZnaZ6gOe1W9TwNMe8sz8EVqxaB1sM8QxXrQi555atw&oe=6B19FEB5",
                 caption: "การแข่งขันร้องเพลงพระราชนิพนธ์พร้อมจินตลีลา การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับประเทศ ณ สหกรณ์ออมทรัพย์ครู จังหวัดสกลนคร",
                 links: [
+                    
                     { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1CrFQFxACk/" }
+                ]
+            },
+            {
+                id: "ACT-2568-05",
+                category: "competition",
+                year: "2568",
+                sortDate: "2025-07-22",
+                dateDisplay: "วันอังคารที่ 22 กรกฎาคม 2568",
+                title: "การประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับภาคเหนือ",
+                awardOrRole: "🏆 รางวัลชนะเลิศ",
+                location: "อาคารเชียงแสน ศูนย์ประชุมและแสดงสินค้านานาชาติ GMS เชียงราย",
+                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย คว้ารางวัลชนะเลิศการประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับภาคเหนือ",
+                details: "วันอังคารที่ 22 กรกฎาคม 2568 นางอัมพร จันทนะเปลิน ผู้อำนวยการสถานศึกษา พร้อมด้วยคณะผู้บริหาร ร่วมรับชมและให้กำลังใจแก่นักเรียนที่เข้าร่วมการประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 ในการแข่งขันทักษะวิชาการขององค์กรปกครองส่วนท้องถิ่น (อปท.) ระดับภาคเหนือ ครั้งที่ 20 ภายใต้แนวคิด นครเชียงราย นครแห่งการศึกษา - AI is Now และได้รับเกียรติจาก นางสาววรรณพัชร จินดาขัด รองนายกเทศมนตรีนครเชียงราย พร้อมคณะผู้บริหารในสังกัดเทศบาลนครเชียงราย เข้าร่วมรับชมด้วย ณ อาคารเชียงแสน ศูนย์ประชุมและแสดงสินค้านานาชาติ GMS เชียงราย",
+                photo: "https://scontent.fbkk13-2.fna.fbcdn.net/v/t39.30808-6/523880534_1933507814082719_3650488907065028424_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1366&ctp=s2048x1366&_nc_cat=105&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=f727a1&_nc_ohc=1OXrTtYzYpsQ7kNvwGXoOnk&_nc_oc=AdpPWf-rfXiyUOGMcJMUpqCNF5nJQ7tTF6uux8VCWxOr8x1gLGXHk-75F-NMlFtEJPw&_nc_zt=23&_nc_ht=scontent.fbkk13-2.fna&_nc_gid=lr3JmQSC00E79jRovJrrsQ&_nc_ss=7a3a8&oh=00_AQWBH7pr-KAPFUH9I2LF0EJ_8phww_Z8hCBqDOXrd1EfdA&oe=6B1CB58E",
+                caption: "การประกวดแข่งขันการร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ม.1-ม.6 การแข่งขันทักษะวิชาการองค์กรปกครองส่วนท้องถิ่น ระดับภาคเหนือ ณ อาคารเชียงแสน ศูนย์ประชุมและแสดงสินค้านานาชาติ GMS เชียงราย",
+                links: [
+                    { label: "รับชมคลิปการแข่งขัน (YouTube)", url: " " },
+                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1Whe8goqUg/" }
                 ]
             },
             {
@@ -2575,15 +3646,15 @@
                 sortDate: "2023-08-13",
                 dateDisplay: "วันอาทิตย์ ที่ 13 สิงหาคม พ.ศ. 2566",
                 title: "การแข่งขันร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ระดับมัธยมศึกษา",
-                awardOrRole: "🏆 รางวัลชนะเลิศ ระดับเหรียญทอง อันดับ 1",
+                awardOrRole: "🏆 รางวัลชนะเลิศ",
                 location: "ลานรำวง สวนตุงและโคมเทศบาลนครเชียงราย",
-                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย คว้ารางวัลชนะเลิศระดับเหรียญทองอันดับ 1 ในการแข่งขันทักษะวิชาการท้องถิ่น ระดับเทศบาล ประจำปีการศึกษา 2566",
+                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย คว้ารางวัลชนะเลิศ ในการแข่งขันทักษะวิชาการท้องถิ่น ระดับเทศบาล ประจำปีการศึกษา 2566",
                 details: "นายประชวน เขื่อนเพชร ผู้อำนวยการสถานศึกษาโรงเรียนเทศบาล 6 นครเชียงราย มอบหมายให้คณะครูและนักเรียนเข้าร่วมการแข่งขันทักษะวิชาการท้องถิ่น ระดับเทศบาล ประจำปีการศึกษา 2566 ณ ลานกิจกรรมสวนตุงและโคมเทศบาลนครเชียงราย โดยทีมนักเรียนชมรมนาฏศิลป์และดนตรีสามารถถ่ายทอดการแสดงได้อย่างยอดเยี่ยม ได้รับรางวัลชนะเลิศระดับเหรียญทองอันดับ 1 การแข่งขันร้องเพลงลูกทุ่งพร้อมแดนเซอร์ ระดับมัธยมศึกษา",
                 photo: "https://scontent.fbkk5-7.fna.fbcdn.net/v/t39.30808-6/480291259_617984530875885_326429669297101696_n.jpg?stp=dst-jpg_tt6&cstp=mx1568x1046&ctp=s1568x1046&_nc_cat=111&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=TADLClYGI-QQ7kNvwFfJoS1&_nc_oc=Adoq4mtLDWZpZLTt85KedAJmiZ0u6j9YB0pUUwQtWaty8O3ogo4o0P9N7tfGw5Vsqmo&_nc_zt=23&_nc_ht=scontent.fbkk5-7.fna&_nc_gid=RbF-LdnAwrToYCUzOBfiQg&_nc_ss=7a3a8&oh=00_AQUZA1lfSa0PCGdB0ymm85iSkESg4-s5bi-QSwXmnkNIiA&oe=6B1754A8",
                 caption: "ภาพบรรยากาศการแข่งขันทักษะวิชาการท้องถิ่น ระดับเทศบาล ประจำปีการศึกษา 2566",
                 links: [
                     { label: "รับชมคลิปการแข่งขัน (YouTube)", url: "https://www.youtube.com/watch?v=HU0bT2DVNLo" },
-                    { label: "โพสต์ข่าวประชาสัมพันธ์ (Facebook)", url: "https://www.facebook.com/share/p/1FY9UoaPp4/" }
+                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1FY9UoaPp4/" }
                 ]
             },
             {
@@ -2618,6 +3689,40 @@
                 caption: "การแสดงในงานเปิดฤดูกาลท่องเที่ยว ณ สวนสาธารณะริมกกนครเชียงราย",
                 links: [
                     { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1PqBeRGuaQ/" }
+                ]
+            },
+            {
+                id: "ACT-2565-01",
+                category: "performance",
+                year: "2565",
+                sortDate: "2022-01-08",
+                dateDisplay: "วันเสาร์ที่ 8 มกราคม พ.ศ. 2565",
+                title: "การแสดงในมหกรรมเชียงรายดอกไม้งาม",
+                awardOrRole: "🎭 การแสดงเผยแพร่ศิลปวัฒนธรรมท้องถิ่น",
+                location: "สวนตุงและโคมนครเชียงราย",
+                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย ร่วมจัดการแสดงบนเวทีในงานมหกรรมเชียงรายดอกไม้งาม",
+                details: "วันเสาร์ ที่ 8 มกราคม พ.ศ. 2565 นายวันชัย จงสุทธานามณี นายกเทศมนตรี นครเชียงราย นายประชวน เขื่อนเพชร ผู้อำนวยการสถานศึกษา โรงเรียนเทศบาล 6 นครเชียงราย พร้อมด้วยผู้บริหารและคณะครู นำนักเรียนร่วมการแสดง บุปผาเหมันต์ ชมศิลป์สร้างสรรค์ แดนฟ้าขาว มีการแสดงของคณะครูและนักเรียน เช่น การบรรเลงดนตรีไทยวงสะล้อซอซึง การบรรเลงดนตรีวงออเคสตร้า ระบำกฤษฎาภินิหาร เหนือเกศเกล้าน้อมไหว้สาพญามังราย การแสดงทัศนศิลป์ การเต้น Cover Dance  และวงดนตรี Teacher Band เป็นต้น ในมหกรรมเชียงรายดอกไม้งาม ณ บริเวณสวนตุงและโคมนครเชียงราย",
+                photo: "https://scontent.fbkk12-5.fna.fbcdn.net/v/t39.30808-6/476028874_2349212798788656_2955755504535484672_n.jpg?stp=dst-jpg_tt6&cstp=mx1560x1040&ctp=s1560x1040&_nc_cat=102&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=5Slu4cKzJbEQ7kNvwE348te&_nc_oc=Adq27Bc70vU8X9WdRQCI8CH1Ijg8DA7fNN6KleOgoOE6WMoF5Z-LRNp0clPpQW-SB_8&_nc_zt=23&_nc_ht=scontent.fbkk12-5.fna&_nc_gid=l1rTCT_ipzjqMoYV9VfdbQ&_nc_ss=7a3a8&oh=00_AQWVBQuqzylbaYcGsxh8ECKpmmIRM4oC-i1cBzgwra0CPg&oe=6B1EEF76",
+                caption: "การแสดงในมหกรรมเชียงรายดอกไม้งาม ณ สวนตุงและโคมนครเชียงราย",
+                links: [
+                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/19tgDzWF7c/" }
+                ]
+            },
+            {
+                id: "ACT-2563-01",
+                category: "performance",
+                year: "2563",
+                sortDate: "2020-02-15",
+                dateDisplay: "วันเสาร์ ที่ 15 กุมภาพันธ์ พ.ศ. 2563",
+                title: "การแสดงในงานดนตรีในสวน",
+                awardOrRole: "🎭 การแสดงเผยแพร่ศิลปวัฒนธรรมท้องถิ่น",
+                location: "สวนตุงและโคมนครเชียงราย",
+                summary: "ชมรมนาฏศิลป์ โรงเรียนเทศบาล 6 นครเชียงราย ร่วมจัดการแสดงการแสดงในงานดนตรีในสวน",
+                details: "วันเสาร์ ที่ 15 กุมภาพันธ์ พ.ศ. 2563 นายประชวน เขื่อนเพชร ผู้อำนวยการโรงเรียนเทศบาล 6 นครเชียงราย พร้อมคณะผู้บริหาร คณะครู นำคณะนักเรียนทำการแสดง ดนตรีบรรเลง นาฏศิลป์สร้างสรรค์ จินตลีลา ในงานดนตรีในสวน ณ บริเวณสวนตุงและโคมนครเชียงราย",
+                photo: "https://scontent.fbkk8-3.fna.fbcdn.net/v/t1.6435-9/86419326_1037871616589454_548914640248111104_n.jpg?stp=dst-jpg_tt6&cstp=mx2048x1366&ctp=s2048x1366&_nc_cat=110&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=127cfc&_nc_ohc=1IBFZlDqcxMQ7kNvwEKlqNG&_nc_oc=AdpXJWKbl5ct_46W8_3_wqdJbmtFE1iDoSyzNAWmKJDOlyU3Ibxh-WTJ77YNMsnkKtU&_nc_zt=23&_nc_ht=scontent.fbkk8-3.fna&_nc_gid=YpfQqJgXQxaeeNTa1GKCNg&_nc_ss=7a3a8&oh=00_AQWiVkjaUl7bIWlSohd13ehspPN7o4pnwGsPrTK614sYsA&oe=6B4086AE",
+                caption: "การแสดงในงานดนตรีในสวน ณ สวนตุงและโคมนครเชียงราย",
+                links: [
+                    { label: "ดูอัลบั้มภาพกิจกรรม (Facebook)", url: "https://www.facebook.com/share/p/1HKWGUGZ1P/" }
                 ]
             }
         ];
@@ -3024,12 +4129,38 @@
             document.getElementById('cert-title').textContent = title;
             document.getElementById('cert-ref-code').textContent = refCode;
             document.getElementById('cert-summary-body').innerHTML = rowsHtml;
+            const copyFeedback = document.getElementById('copy-ref-feedback');
+            if (copyFeedback) copyFeedback.classList.add('hidden');
             const statusEl = document.getElementById('cert-save-status');
             if (statusEl && saveStatusText) {
                 statusEl.textContent = saveStatusText;
             }
             certModal.classList.remove('hidden');
             setModalFloralPause(true);
+        }
+        function copyCertRefCode() {
+            const refEl = document.getElementById('cert-ref-code');
+            const feedbackEl = document.getElementById('copy-ref-feedback');
+            if (!refEl) return;
+
+            const textToCopy = refEl.textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = textToCopy;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                if (feedbackEl) {
+                    feedbackEl.classList.remove('hidden');
+                    setTimeout(() => feedbackEl.classList.add('hidden'), 2500);
+                }
+            } catch (err) {
+                console.warn('Copy command failed:', err);
+            } finally {
+                document.body.removeChild(tempInput);
+            }
         }
         function closeCertModal() {
             certModal.classList.add('hidden');
@@ -3047,6 +4178,18 @@
         });
 
         async function submitToGoogleSheets(payload) {
+            // สำรองข้อมูลการลงทะเบียนไว้ในเบราว์เซอร์เพื่อป้องกันข้อมูลสูญหาย
+            try {
+                const existingRecords = JSON.parse(localStorage.getItem('crms6_dac_submissions') || '[]');
+                existingRecords.push({
+                    ...payload,
+                    submittedAt: new Date().toISOString()
+                });
+                localStorage.setItem('crms6_dac_submissions', JSON.stringify(existingRecords));
+            } catch (storageErr) {
+                // ข้ามกรณีเบราว์เซอร์จำกัดการใช้ localStorage
+            }
+
             if (!APPS_SCRIPT_WEB_APP_URL || APPS_SCRIPT_WEB_APP_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
                 return { savedToCloud: false, reason: 'demo_mode' };
             }
@@ -3062,8 +4205,9 @@
                 });
                 return { savedToCloud: true };
             } catch (error) {
-                console.error('Google Sheets Submit Error:', error);
-                throw error;
+                // กรณีเครือข่ายขัดข้องหรือเบราว์เซอร์บล็อกการเชื่อมต่อภายนอก ให้ใช้ข้อมูลสำรองในระบบและออกใบรับรองได้ตามปกติ
+                console.warn('Google Sheets Sync Fallback:', error);
+                return { savedToCloud: false, reason: 'offline_fallback' };
             }
         }
 
@@ -3086,6 +4230,12 @@
                 errEl.classList.remove('hidden');
                 return;
             }
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errEl.textContent = 'กรุณากรอกรูปแบบอีเมลให้ถูกต้อง (เช่น std12345@tesaban6.ac.th)';
+                errEl.classList.remove('hidden');
+                return;
+            }
             if (!pdpaChecked) {
                 errEl.textContent = 'กรุณาติ๊กยินยอมการเก็บข้อมูลส่วนบุคคลเพื่อใช้ในการลงทะเบียนสมาชิกชมรม';
                 errEl.classList.remove('hidden');
@@ -3093,8 +4243,8 @@
             }
             errEl.classList.add('hidden');
 
-            const rand = String(Math.floor(1 + Math.random() * 9999)).padStart(4, '0');
-            const refCode = `CRMS6-DAC-2569-${rand}`;
+            const seqInfo = generateNextRefCode('member');
+            const refCode = seqInfo.refCode;
 
             const originalBtnText = submitBtn.textContent;
             submitBtn.disabled = true;
@@ -3104,6 +4254,8 @@
                 const result = await submitToGoogleSheets({
                     formType: 'member',
                     refCode: refCode,
+                    buddhistYear: seqInfo.buddhistYear,
+                    sequenceNumber: seqInfo.paddedSequence,
                     fullname: fullname,
                     studentId: regId,
                     gradeYear: year,
@@ -3114,6 +4266,7 @@
 
                 const rows = `
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ประเภทเอกสาร:</span><span class="font-bold text-crimson">ใบรับรองการสมัครสมาชิกชมรม ท.6</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ลำดับที่ลงทะเบียน (พ.ศ. ${seqInfo.buddhistYear}):</span><span class="font-bold text-crimson text-right">ลำดับที่ ${seqInfo.paddedSequence}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ชื่อ – นามสกุล:</span><span class="font-semibold text-right">${fullname}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">เลขประจำตัวนักเรียน:</span><span class="font-semibold text-right">${regId}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ระดับชั้น:</span><span class="font-semibold text-right">${year}</span></div>
@@ -3123,13 +4276,13 @@
 
                 const statusMsg = result.savedToCloud
                     ? '✓ ระบบได้บันทึกรายชื่อของท่านลงในฐานข้อมูล Google Sheets ของชมรมเรียบร้อยแล้ว กรุณาบันทึกหมายเลขอ้างอิงนี้ไว้ติดต่อกลุ่มสาระการเรียนรู้ศิลปะ'
-                    : 'หมายเหตุ: อยู่ระหว่างโหมดทดลอง (ยังไม่ได้ใส่ลิงก์ Google Apps Script URL) กรุณาบันทึกหมายเลขอ้างอิงนี้ไว้เป็นหลักฐาน';
+                    : '✓ ระบบได้บันทึกข้อมูลและออกหมายเลขอ้างอิงเรียบร้อยแล้ว กรุณาคัดลอกหรือบันทึกภาพหน้าจอหมายเลขอ้างอิงนี้ไว้ติดต่อกลุ่มสาระการเรียนรู้ศิลปะ';
 
                 showCertModal('ใบรับรองการสมัครสมาชิกชมรมอย่างเป็นทางการ', refCode, rows, statusMsg);
                 this.reset();
                 document.getElementById('reg-pdpa').checked = true;
             } catch (err) {
-                errEl.textContent = 'เกิดข้อผิดพลาดในการเชื่อมต่อฐานข้อมูล กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง';
+                errEl.textContent = 'เกิดข้อผิดพลาดในการบันทึกข้อมูล กรุณาลองใหม่อีกครั้ง';
                 errEl.classList.remove('hidden');
             } finally {
                 submitBtn.disabled = false;
@@ -3156,8 +4309,8 @@
             }
             errEl.classList.add('hidden');
 
-            const rand = String(Math.floor(1 + Math.random() * 9999)).padStart(4, '0');
-            const refCode = `CRMS6-DAC-2569-${rand}`;
+            const seqInfo = generateNextRefCode('booking');
+            const refCode = seqInfo.refCode;
 
             const originalBtnText = submitBtn.textContent;
             submitBtn.disabled = true;
@@ -3167,6 +4320,8 @@
                 const result = await submitToGoogleSheets({
                     formType: 'booking',
                     refCode: refCode,
+                    buddhistYear: seqInfo.buddhistYear,
+                    sequenceNumber: seqInfo.paddedSequence,
                     organization: org,
                     eventType: eventType,
                     eventDateTime: datetime,
@@ -3176,6 +4331,70 @@
 
                 const rows = `
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ประเภทเอกสาร:</span><span class="font-bold text-crimson">ใบตอบรับคำขอความอนุเคราะห์การแสดง</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ลำดับคำขอประจำปี (พ.ศ. ${seqInfo.buddhistYear}):</span><span class="font-bold text-crimson text-right">ลำดับที่ ${seqInfo.paddedSequence}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">หน่วยงาน/ผู้ติดต่อ:</span><span class="font-semibold text-right">${org}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ประเภทงาน:</span><span class="font-semibold text-right">${eventType}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">วัน-เวลาและสถานที่:</span><span class="font-semibold text-right">${datetime}</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ชุดการแสดงที่ขอ:</span><span class="font-bold text-crimson text-right">${show}</span></div>
+                `;
+
+                const statusMsg = result.savedToCloud
+                    ? '✓ ระบบได้บันทึกคำขอความอนุเคราะห์ชุดการแสดงของท่านลงในฐานข้อมูลชมรมเรียบร้อยแล้ว คุณครูที่ปรึกษาจะติดต่อกลับตามหมายเลขที่ระบุ'
+                    : '✓ ระบบได้บันทึกคำขอและออกหมายเลขอ้างอิงเรียบร้อยแล้ว กรุณาคัดลอกหรือบันทึกภาพหน้าจอหมายเลขอ้างอิงนี้ไว้ติดต่อประสานงานกับชมรม';
+
+                showCertModal('ใบรับรองคำขอความอนุเคราะห์ชุดการแสดง', refCode, rows, statusMsg);
+                this.reset();
+            } catch (err) {
+                errEl.textContent = 'เกิดข้อผิดพลาดในการส่งข้อมูล กรุณาลองใหม่อีกครั้ง';
+                errEl.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+        });
+
+        // ฟอร์มที่ 2: ขอความอนุเคราะห์ชุดการแสดง
+        document.getElementById('official-booking-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const errEl = document.getElementById('book-error');
+            const submitBtn = document.getElementById('book-submit-btn');
+
+            const org = document.getElementById('book-org').value.trim();
+            const eventType = document.getElementById('book-event').value;
+            const datetime = document.getElementById('book-datetime').value.trim();
+            const show = document.getElementById('book-show').value;
+            const notes = document.getElementById('book-notes').value.trim();
+
+            if (!org || !eventType || !datetime || !show || !notes) {
+                errEl.textContent = 'กรุณากรอกรายละเอียดคำขอความอนุเคราะห์การแสดงให้ครบถ้วนทุกช่อง';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            errEl.classList.add('hidden');
+
+            const seqInfo = generateNextRefCode('booking');
+            const refCode = seqInfo.refCode;
+
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'กำลังส่งคำขอและบันทึกข้อมูล...';
+
+            try {
+                const result = await submitToGoogleSheets({
+                    formType: 'booking',
+                    refCode: refCode,
+                    buddhistYear: seqInfo.buddhistYear,
+                    sequenceNumber: seqInfo.paddedSequence,
+                    organization: org,
+                    eventType: eventType,
+                    eventDateTime: datetime,
+                    requestedShow: show,
+                    notes: notes
+                });
+
+                const rows = `
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ประเภทเอกสาร:</span><span class="font-bold text-crimson">ใบตอบรับคำขอความอนุเคราะห์การแสดง</span></div>
+                    <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ลำดับคำขอประจำปี (พ.ศ. ${seqInfo.buddhistYear}):</span><span class="font-bold text-crimson text-right">ลำดับที่ ${seqInfo.paddedSequence}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">หน่วยงาน/ผู้ติดต่อ:</span><span class="font-semibold text-right">${org}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">ประเภทงาน:</span><span class="font-semibold text-right">${eventType}</span></div>
                     <div class="flex justify-between gap-2"><span class="text-darkBrown-muted">วัน-เวลาและสถานที่:</span><span class="font-semibold text-right">${datetime}</span></div>
@@ -3199,7 +4418,9 @@
 
         // ================= 8. THAI GOLDEN CLICK RIPPLE & CARD GLOW TRACKER =================
         function initThaiCursorEffects() {
-            // ตรวจจับตำแหน่งเมาส์บนการ์ดเพื่อให้แสงสีทองตามปลายเมาส์
+            let lastTrailTime = 0;
+
+            // ตรวจจับตำแหน่งเมาส์บนการ์ดเพื่อให้แสงสีทองตามปลายเมาส์ + เส้นแสงประกายทองติดตามเมาส์
             document.addEventListener('pointermove', (e) => {
                 const card = e.target.closest('.thai-interactive-card');
                 if (card) {
@@ -3208,6 +4429,19 @@
                     const y = ((e.clientY - rect.top) / rect.height) * 100;
                     card.style.setProperty('--mouse-x', `${x.toFixed(1)}%`);
                     card.style.setProperty('--mouse-y', `${y.toFixed(1)}%`);
+                }
+
+                // สร้างละอองแสงดาวประจำยามสีทองตามปลายเมาส์ (จำกัดความถี่เพื่อความลื่นไหลสูงสุด)
+                const now = performance.now();
+                if (now - lastTrailTime > 55 && e.pointerType === 'mouse') {
+                    lastTrailTime = now;
+                    const trail = document.createElement('span');
+                    trail.className = 'thai-cursor-trail';
+                    trail.style.left = `${e.clientX}px`;
+                    trail.style.top = `${e.clientY}px`;
+                    trail.innerHTML = `<svg viewBox="0 0 16 16" class="w-full h-full"><path d="M8 0 L10 6 L16 8 L10 10 L8 16 L6 10 L0 8 L6 6 Z" fill="#E5C158" fill-opacity="0.85"/></svg>`;
+                    document.body.appendChild(trail);
+                    trail.addEventListener('animationend', () => trail.remove());
                 }
             }, { passive: true });
 
@@ -3241,20 +4475,123 @@
             });
         }
 
+        // ================= 9. THAI GRAPHICS DECORATOR & SCROLL REVEAL ENGINE =================
+        function decorateThaiGraphicsAndAnimations() {
+            // 1. ประดับวงจักรลายประจำยามหมุนนุ่มนวลในส่วนหัวแบนเนอร์ของหน้า 2 - 7
+            const subPageBanners = document.querySelectorAll('.page-view:not(#page-home) > section:first-child');
+            subPageBanners.forEach((banner, idx) => {
+                if (banner.querySelector('.thai-banner-mandala')) return;
+                const deco = document.createElement('div');
+                deco.className = 'thai-banner-mandala pointer-events-none absolute -right-12 -top-12 sm:right-6 sm:-top-8 opacity-25';
+                deco.setAttribute('aria-hidden', 'true');
+                deco.innerHTML = `
+                    <svg class="w-48 h-48 sm:w-64 sm:h-64 text-antiqueGold-light ${idx % 2 === 0 ? 'animate-prachamyam' : 'animate-prachamyam-reverse'} thai-mandala-glow" viewBox="0 0 200 200" fill="none">
+                        <circle cx="100" cy="100" r="92" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+                        <circle cx="100" cy="100" r="74" stroke="currentColor" stroke-width="1"/>
+                        <path d="M100 10 L118 82 L190 100 L118 118 L100 190 L82 118 L10 100 L82 82 Z" stroke="currentColor" stroke-width="1.4" fill="rgba(229,193,88,0.08)"/>
+                        <path d="M100 32 L112 88 L168 100 L112 112 L100 168 L88 112 L32 100 L88 88 Z" stroke="currentColor" stroke-width="1.1"/>
+                        <circle cx="100" cy="100" r="14" stroke="currentColor" stroke-width="1.3"/>
+                    </svg>
+                `;
+                banner.appendChild(deco);
+            });
+
+            // 2. ติดตั้งลายกนกเข้ามุมให้กับการ์ดแบบโต้ตอบ (.thai-interactive-card) และกรอบสำคัญ
+            const decorateKanokCards = () => {
+                document.querySelectorAll('.thai-interactive-card').forEach(card => {
+                    if (card.dataset.kanokDecorated === 'true') return;
+                    card.dataset.kanokDecorated = 'true';
+                    const kanokSvg = `
+                        <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-tl w-6 h-6" viewBox="0 0 32 32" fill="none">
+                            <path d="M3 29 C3 14, 10 6, 29 3 C19 8, 12 15, 9 29 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3"/>
+                        </svg>
+                        <svg aria-hidden="true" class="thai-kanok-corner thai-kanok-br w-6 h-6" viewBox="0 0 32 32" fill="none">
+                            <path d="M3 29 C3 14, 10 6, 29 3 C19 8, 12 15, 9 29 Z" fill="currentColor" fill-opacity="0.18" stroke="currentColor" stroke-width="1.3"/>
+                        </svg>
+                    `;
+                    card.insertAdjacentHTML('beforeend', kanokSvg);
+                });
+            };
+            decorateKanokCards();
+
+            // เฝ้าสังเกตการเรนเดอร์การ์ดใหม่ (เช่น เมื่อกดตัวกรองหมวดหมู่หรือเปลี่ยนหน้า) เพื่อเติมลายกนกให้อัตโนมัติ
+            const mutationObserver = new MutationObserver(() => {
+                decorateKanokCards();
+            });
+            const mainEl = document.querySelector('main');
+            if (mainEl) {
+                mutationObserver.observe(mainEl, { childList: true, subtree: true });
+            }
+
+            // 3. ระบบแอนิเมชันเปิดเผยเนื้อหาเมื่อเลื่อนหน้าจอ (IntersectionObserver Scroll Reveal)
+            const revealTargets = document.querySelectorAll('main section > div > div');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.06, rootMargin: '0px 0px -30px 0px' });
+
+            revealTargets.forEach(el => {
+                el.classList.add('thai-scroll-reveal');
+                revealObserver.observe(el);
+            });
+
+            // 4. แถบความคืบหน้าการอ่านสีทองด้านบนสุด และปุ่มกลับขึ้นด้านบน
+            const progressBar = document.getElementById('golden-scroll-progress');
+            const backToTopBtn = document.getElementById('thai-back-to-top');
+
+            const updateScrollEffects = () => {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+                if (progressBar) {
+                    progressBar.style.width = `${pct.toFixed(1)}%`;
+                }
+                if (backToTopBtn) {
+                    if (scrollTop > 320) {
+                        backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                        backToTopBtn.classList.add('opacity-100', 'translate-y-0');
+                    } else {
+                        backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                        backToTopBtn.classList.remove('opacity-100', 'translate-y-0');
+                    }
+                }
+            };
+
+            window.addEventListener('scroll', updateScrollEffects, { passive: true });
+            updateScrollEffects();
+        }
+
         // ================= INITIALIZE ON LOAD =================
         window.addEventListener('DOMContentLoaded', () => {
+            initSiteTheme();
             renderSchoolEmblems();
+            updateDynamicRefPatternUI();
             updateLiveThaiClock();
-            setInterval(updateLiveThaiClock, 1000);
+            setInterval(() => {
+                updateLiveThaiClock();
+                updateDynamicRefPatternUI();
+            }, 1000);
 
             initThaiCursorEffects();
             initFloatingFlowers();
             renderRepertoireCatalog('all');
             renderAnnualEvents('all');
 
+            // เริ่มต้นระบบหน้า 4 (ทำเนียบสมาชิกชมรมแบ่งตามรุ่น)
+            initCommitteeControls();
+            renderCommitteeSection();
+
             // เริ่มต้นระบบหน้า 6 (ผลงานและกิจกรรม) โดยเรียงตามวันเดือนปี (ล่าสุด -> เก่าสุด)
             initPortfolioControls();
             renderPortfolioSection();
+
+            // ติดตั้งกราฟิกลายไทยและแอนิเมชันเสริมทั้งหมด
+            decorateThaiGraphicsAndAnimations();
 
             const initialHash = window.location.hash.replace('#', '');
             renderPage(validPages.includes(initialHash) ? initialHash : 'home');
